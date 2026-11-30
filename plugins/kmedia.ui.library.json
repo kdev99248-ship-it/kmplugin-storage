@@ -1,0 +1,10 @@
+{
+  "id": "kmedia.ui.library",
+  "homepage": "https://github.com/kdev99248-ship-it/kmedia-ui-sdk",
+  "versions": [
+    {
+      "url": "https://raw.githubusercontent.com/kdev99248-ship-it/kmedia-ui-sdk/v1.1.0/releases/kmedia.ui.library-1.1.0.kmplug",
+      "released": "2026-11-30"
+    }
+  ]
+}
