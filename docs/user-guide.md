@@ -26,6 +26,16 @@ Plugin nguồn thư viện dùng máy chủ hoặc dịch vụ riêng của bạ
 
 ## Cài từ file hoặc link
 
+### Phân biệt các địa chỉ và file
+
+| Bạn có | Dùng ở đâu |
+|---|---|
+| URL kết thúc bằng `index.json` | Thêm kho ở màn Kho plugin |
+| File `.kmplug` trên điện thoại | Cài từ file ở màn Plugin |
+| URL HTTPS tải thẳng `.kmplug` | Cài từ link ở màn Plugin |
+| ZIP source hoặc trang mã nguồn GitHub | Dành cho tác giả; không cài trực tiếp như plugin |
+| `kmplug.exe` hoặc ZIP CLI | Chạy trên Windows để tạo/kiểm gói; không mở bằng KMedia trên Android |
+
 Tải file `.kmplug` từ tác giả rồi dùng **Cài từ file** ở màn Plugin; hoặc dùng **Cài từ link** với URL HTTPS trỏ thẳng tới file `.kmplug`. Link trang mã nguồn hay trang release không phải link tải gói.
 
 App vẫn kiểm gói, chữ ký và quyền. Gói phải được ký khi cài bình thường. Plugin có phụ thuộc cần gói thư viện đi kèm hoặc thư viện phù hợp trong kho đang bật. Nếu thiếu thư viện, hỏi tác giả về bản đóng gói kèm phụ thuộc.
@@ -41,6 +51,10 @@ Trước khi cấp quyền, xem plugin cần kết nối máy chủ nào và có
 Điền thông tin máy chủ/đăng nhập trong cài đặt plugin. Khi báo lỗi công khai, gửi tên plugin, phiên bản, phiên bản KMedia và các bước tái hiện; che thông tin riêng trong log, không gửi mật khẩu hoặc mã ghép cặp.
 
 ## Cập nhật, tắt và gỡ
+
+### Trước khi cập nhật
+
+Ghi nhớ tên/version đang dùng nếu cần báo lỗi. Đọc phần thay đổi và quyền mới; nếu plugin yêu cầu quyền không liên quan tính năng, hỏi tác giả trước khi cấp. Không cài file có cùng tên nhưng khác `id` rồi coi đó là bản cập nhật. KMedia nhận diện plugin theo ID và khóa ký, không chỉ tên hiển thị.
 
 Mở Kho plugin và dùng **Kiểm tra cập nhật**; xem quyền mới trước khi chấp thuận. Cập nhật cùng `id` phải dùng cùng khóa ký đã tin cậy. Với plugin cài bằng file/link, bạn có thể cài file phiên bản mới do tác giả cung cấp.
 
@@ -62,3 +76,11 @@ Nếu kho thu hồi phiên bản đã cài, app tắt bản đó khi nhận danh
 | Thiếu quyền/không truy cập được máy chủ | Kiểm tra quyền plugin, cấu hình máy chủ và thông tin đăng nhập. |
 
 Tác giả cần chạy thử code, xem [Bắt đầu với SDK](../sdk/docs/getting-started.md).
+
+## Cấu hình nguồn thư viện sau khi cài
+
+Nguồn Calibre hoặc dịch vụ riêng cần máy chủ đang chạy và điện thoại truy cập được. Mở cài đặt plugin, nhập URL máy chủ đầy đủ theo hướng dẫn tác giả (gồm `http://` hoặc `https://` và cổng nếu có), lưu rồi mở lại nguồn. Tên đăng nhập/mật khẩu là tài khoản của dịch vụ đó, không phải tài khoản GitHub của bạn. Nếu có lỗi chứng thực, kiểm thông tin tại dịch vụ trước khi cài lại plugin.
+
+Nếu đã cài thư viện `kmedia.ui.library` mà không thấy sách hoặc ô máy chủ, đó là bình thường: thư viện này cung cấp giao diện cho plugin nguồn, không có kho sách riêng. Cần cài plugin nguồn tương ứng rồi cấu hình nó.
+
+Để báo lỗi, ghi phiên bản app, plugin, màn đang mở và các bước vừa làm. Có thể đính ảnh thông báo đã che URL/tài khoản riêng; không gửi toàn bộ thư viện sách hoặc mật khẩu để người khác tái hiện.

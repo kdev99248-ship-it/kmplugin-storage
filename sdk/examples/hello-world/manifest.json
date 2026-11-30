@@ -1,0 +1,16 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.counter",
+  "name": "Đếm lần bấm",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Ví dụ màn plugin với hai nút tăng và đặt lại, không cần quyền mạng hoặc dữ liệu sách.",
+  "author": {"name": "KMedia examples"},
+  "license": "MIT",
+  "main": "main.js",
+  "permissions": [],
+  "contributes": {
+    "screens": [{"id": "home", "title": "Đếm lần bấm", "entry": true}]
+  }
+}

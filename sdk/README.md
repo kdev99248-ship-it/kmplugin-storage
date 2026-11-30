@@ -4,7 +4,7 @@ Bộ công cụ và tài liệu để viết plugin cho KMedia, app đọc sách
 
 Giấy phép: MIT (`LICENSE`). Toàn bộ thư mục này được viết để công khai.
 
-Người mới bắt đầu từ [hướng dẫn tạo plugin](docs/getting-started.md), sau đó chọn ví dụ cùng loại. CLI `kmplug` và app KMedia là hai thành phần cần có riêng; kho SDK này cung cấp tài liệu/mã mẫu, không chứa Rust workspace của app để build CLI. Liên hệ [người giữ kho chính thức](https://github.com/kdev99248-ship-it/kmplugin-storage/issues) nếu chưa được cung cấp bản CLI.
+Người mới bắt đầu từ [hướng dẫn tạo plugin](docs/getting-started.md), sau đó chọn ví dụ cùng loại. Kho đã kèm **CLI Windows x64** ở `tools/kmplug/` ngoài thư mục SDK: [tải ZIP/EXE và cài](../tools/kmplug/README.md). Không cần quyền đọc mã nguồn riêng tư của app. [Tham chiếu CLI](docs/cli.md) mô tả đúng binary đi kèm; [Gỡ lỗi](docs/debugging.md) giúp phân biệt lỗi source, gói và runtime Android.
 
 | Đường dẫn | Nội dung |
 |---|---|
@@ -24,4 +24,4 @@ python conformance/check.py
 python conformance/resolve.py
 ```
 
-CLI `kmplug` (`cargo run -p bigtext-plugin --features cli --bin kmplug -- <lệnh>`): `init <thư mục> --kind <loại> --id <id> [--ts]`, `check <gói hoặc thư mục>`, `pack <thư mục> [--key] [--lib <đường dẫn>] [--with-deps | --inline]`, `keygen`, `sign <gói> --key`, `serve <thư mục> [--port]` (cài từ `http://localhost` qua `adb reverse`, bật Chế độ nhà phát triển trong app), `run <hàm> --device <địa chỉ>` (chạy thử qua mã ghép cặp LAN; xem [Bắt đầu](docs/getting-started.md)), `index` (kho).
+CLI đi kèm: `init`, `check`, `pack`, `keygen`, `sign`, `serve`, `index`. Chưa có `run --device` trong binary này. Xem [cú pháp và ví dụ PowerShell](docs/cli.md); việc build CLI từ Rust chỉ dành cho người có mã nguồn app, không phải bước cần thiết với người dùng kho này.

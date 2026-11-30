@@ -24,6 +24,17 @@ Thay tên, URL và ngày bằng dữ liệu của bạn; bản mới nhất đ�
 
 Nếu có `kmplug`, thử trước bằng `kmplug index <thư mục clone kho> --official`. Lệnh tải các gói và ghi `site/index.json`, chưa ký nếu không có `--key`. Không gửi khóa bí mật, thư mục `site/` hoặc danh sách/chữ ký tự ký của bạn trong PR plugin.
 
-Người giữ kho kiểm gói, loại plugin, khóa ký nhất quán qua các phiên bản và tính bất biến của URL. Kho hiện chưa có workflow tự dựng/ký danh sách trên GitHub; sau khi PR được duyệt và merge, người giữ kho thực hiện [bước phát hành danh sách](docs/maintaining.md). Plugin xuất hiện trong app khi danh sách mới đã được phát hành.
+Người giữ kho kiểm gói, loại plugin, khóa ký nhất quán qua các phiên bản và tính bất biến của URL. Repo đã có [workflow tự động](docs/automation.md): PR được kiểm không có khóa ký; sau merge, job main dựng/ký và deploy nếu secret, quyền nhánh và Pages đã cấu hình đúng. Người giữ kho vẫn phải kiểm [kết quả phát hành](docs/maintaining.md). Plugin xuất hiện trong app khi danh sách mới đã được phát hành thành công.
+
+## Checklist trước khi gửi PR
+
+- `kmplug check` trên **gói cuối cùng** đạt, gói đã ký và giữ đúng khóa bản cũ nếu là cập nhật.
+- Có hướng dẫn cấu hình và cách dùng ở homepage của plugin; nếu cần dịch vụ/tài khoản riêng, nêu rõ yêu cầu.
+- Đã thử cài, mở tính năng, cập nhật từ bản cũ, cấu hình trống và các trường hợp mất mạng/từ chối quyền liên quan.
+- File `.kmplug` tải trực tiếp qua HTTPS, tên output và version trong manifest đúng; không dùng link trang release thay link tài sản.
+- Mỗi phụ thuộc có gói đã ký trong kho hoặc đi kèm `deps/`; không ký lại thư viện chính thức bằng khóa của mình.
+- Diff không có khóa, mật khẩu, log riêng tư, output thử hoặc cặp index kho tự dựng.
+
+Người chưa có công cụ: repo đã kèm [CLI Windows x64](tools/kmplug/README.md). Làm [bài thực hành đầu tiên](sdk/docs/getting-started.md) trước khi viết plugin có mạng hoặc quyền đọc sách.
 
 Để báo lỗi tài liệu hoặc plugin, mở issue tại kho này, nêu trang/plugin liên quan và cách tái hiện. Để thu hồi, người giữ kho thêm `"revoked": {"reason": "Lý do cụ thể"}` vào descriptor plugin hoặc một phần tử `versions`, rồi dựng và ký lại danh sách.

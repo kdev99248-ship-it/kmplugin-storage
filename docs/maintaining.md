@@ -1,34 +1,62 @@
-# Dành cho người giữ kho
+# Người giữ kho: kiểm tra, ký và phát hành
 
-## Quy trình đang dùng
+## Chọn đúng quy trình hiện có
 
-Kho GitHub chính thức phục vụ các file tĩnh ở nhánh `main` qua GitHub Pages. Tại lần kiểm tra ngày 2026-11-30, chưa có workflow kiểm gói/dựng/ký index trong kho công khai. Merge `plugins/*.json` chưa phải là phát hành danh sách mới.
+Repo đã có workflow [Publish plugin index](../.github/workflows/publish-index.yml) và script [build_index.py](../.github/scripts/build_index.py). Chúng dùng CLI Windows được ghim hash trong repo, kiểm chữ ký Ed25519 độc lập và phát hành cặp index lên Pages. Xem [hướng dẫn thiết lập/tự động hóa](automation.md) để đặt secret và cấu hình Pages.
 
-Cần `kmplug`, clone kho mới nhất và **khóa ký kho hiện có** được giữ ngoài Git. Khóa kho khác khóa ký plugin. Không tạo khóa kho mới cho mỗi lần phát hành: app ghim dấu vân tay `7d18370ac13dfd36`.
+**Có file workflow chưa có nghĩa deployment đã thành công.** Sau mỗi lần phát hành, kiểm kết quả Actions, cặp file công khai và app. Trạng thái của cấu hình secret/Pages nằm trên GitHub, không suy ra chỉ từ việc clone source.
 
-1. Cập nhật clone từ `main`, xem diff descriptor và kiểm URL các gói.
-2. Giữ `site/index.json` của lần phát hành trước để công cụ kiểm URL/hash đã ghim. Với kho đang lưu index ở gốc, chép file gốc vào `site/` trước khi dựng.
-3. Dựng danh sách và ký bằng khóa kho hiện có:
+## Một PR plugin đi qua những bước nào?
+
+1. Tác giả gửi `plugins/<id>.json` trỏ tới gói đã ký, URL cố định theo phiên bản.
+2. Job PR tải và kiểm gói theo baseline tin cậy của nhánh đích; không nhận khóa ký và không phát hành. Fork PR có thể cần người giữ kho cho phép Actions chạy.
+3. Người giữ kho xem loại plugin, quyền, nguồn gói, thông tin tác giả và phạm vi thay đổi. Kho chính thức không nhận `content-source`.
+4. Sau merge, job main dựng danh sách, ký bằng khóa kho hiện có, kiểm lại chữ ký/dấu vân tay và commit **cả hai** `index.json`, `index.json.sig`.
+5. Cùng kết quả đã kiểm được tải lên GitHub Pages. Chỉ sau deployment thành công và kiểm URL thật mới coi lần phát hành hoàn tất.
+
+Workflow lọc đường dẫn: chỉ sửa Markdown không tự dựng index; thay đổi `tools/kmplug/**` có thể kích hoạt job. Khi thêm ZIP/hướng dẫn CLI lần đầu, kiểm job có chạy và cấu hình secret đã đúng. Nếu cần chạy lại, chọn Actions → Publish plugin index → Run workflow → `main`.
+
+## Kiểm tra trước khi merge
+
+- Descriptor có tên file khớp `id`, version mới đứng trước và không sửa file ở URL đã ghim.
+- Khóa ký plugin nhất quán với bản cũ; thư viện kèm theo giữ chữ ký gốc.
+- PR chỉ thay phạm vi cần thiết; không có `.key`, tài khoản, dữ liệu đọc hoặc gói nội dung không thuộc kho chính thức.
+- Kiểm tự động đạt, và plugin mới đã được thử trên bản KMedia đích ở các luồng cần thiết. Kiểm schema không thay thế dùng thật.
+- Khi nâng CLI: cập nhật hash ghim, EXE, ZIP, SHA256SUMS và bảng tương thích cùng nhau; chạy lại kiểm thư viện/khóa.
+
+## Chạy kiểm tại máy
+
+Từ gốc clone repo Windows, cần Python và dependency ghi trong repo:
 
 ```powershell
-New-Item -ItemType Directory -Force site | Out-Null
-Copy-Item index.json site/index.json
-kmplug index . --official --key "C:\duong-dan-bi-mat\kmedia-repo.key"
+python -m pip install -r .github/requirements.txt
+python -m unittest discover -s .github/tests -v
+python .github/scripts/build_index.py
 ```
 
-4. Kiểm kết quả: tên kho, plugin/phiên bản mong đợi, URL tải bất biến, dấu vân tay plugin, quyền, hash và size. Dừng nếu lệnh thất bại hoặc danh sách đột ngột rỗng. Kiểm chữ ký bằng công cụ xác minh Ed25519 với khóa công khai của kho trước khi đăng.
-5. Chép **cùng một lần dựng** `site/index.json` và `site/index.json.sig` ra gốc repo; commit và push cả hai cùng nhau. Không sửa JSON bằng tay sau khi ký.
-6. Theo dõi Pages deployment rồi tải lại hai file công khai. Đối chiếu byte/hash với bản đã dựng và kiểm chữ ký; cuối cùng mở Kho plugin trong KMedia để kiểm danh sách và cài/cập nhật thử.
+Lệnh cuối kiểm baseline và dựng vào `site/`, có tải các URL plugin. Nếu mạng lỗi thì không dùng kết quả đó để phát hành. Không gửi thư mục `site/` vào PR tác giả.
 
-URL phục vụ:
+Nếu người giữ kho cần ký thủ công để kiểm, dùng **khóa kho hiện có** ngoài Git:
+
+```powershell
+python .github/scripts/build_index.py --sign --key-file "C:\thu-muc-bi-mat\kmedia-repo.key"
+```
+
+Khóa kho khác khóa plugin; dấu vân tay kho chính thức app ghim là `7d18370ac13dfd36`. Không tạo khóa mới để vượt lỗi cấu hình. Không sửa JSON sau khi ký, không trộn index của một lần dựng với chữ ký lần khác. Xem [chi tiết automation](automation.md) trước khi thao tác phát hành thủ công.
+
+## Xác minh sau phát hành
+
+Tải cả hai file:
 
 ```text
 https://kdev99248-ship-it.github.io/kmplugin-storage/index.json
 https://kdev99248-ship-it.github.io/kmplugin-storage/index.json.sig
 ```
 
-Chỉ sửa Markdown/SDK docs thì không cần dựng hoặc ký lại index. Dùng đường dẫn tương đối tới các file để đọc tài liệu ngay trên GitHub. Không cần cấu hình lại Pages để cập nhật hướng dẫn.
+Kiểm chữ ký của đúng byte JSON với khóa công khai trong envelope và dấu vân tay đã ghim; so với artifact cùng lần dựng. Xem danh sách có đúng plugin/version, hash, quyền và URL mong đợi. Mở Kho plugin trong KMedia, kiểm cập nhật rồi thử cài/cập nhật bản mục tiêu.
 
-## Nếu tự động hóa sau này
+Nếu commit index thành công nhưng deploy lỗi, chưa coi app đã nhận bản mới. Sửa cấu hình Pages rồi chạy lại workflow. Nếu main thay đổi đồng thời và push bị từ chối, chạy lại trên main mới nhất; không force push, không rebase/chỉnh tay cặp file đã ký.
 
-Workflow phải kiểm PR không có khóa bí mật; chỉ ký khi chạy mã tin cậy sau merge. Nó cần bản `kmplug` đáng tin cậy và khóa ký kho hiện có trong secret. Giữ index đã phát hành làm đầu vào để kiểm hash của URL cũ. Khi cấu hình và thử thành công, cập nhật tài liệu theo workflow thực tế; bản mẫu ở repo app chưa có nghĩa CI kho công khai đã hoạt động.
+## Chỉ sửa tài liệu
+
+Kiểm link Markdown và ví dụ lệnh, rồi commit những file tài liệu cần thiết. Giữ nguyên hai file index và chữ ký nếu không phát hành danh sách plugin. SDK/API có thể phát triển nhanh hơn binary CLI: tài liệu bắt đầu phải luôn ghi rõ lệnh nào bản CLI đi kèm thật sự có.

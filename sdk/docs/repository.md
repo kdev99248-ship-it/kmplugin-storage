@@ -33,7 +33,7 @@ kmplug index <thư mục kho> --official
 
 (`<thư mục kho>` có `repo.json` và `plugins/*.json`; lệnh ghi `site/index.json`.) Bộ kiểm từ chối khi: không tải được gói; gói sai đặc tả hoặc chưa ký; `id` khác tên file; các phiên bản ký bằng khoá khác nhau; là nguồn nội dung; hoặc **file sau một link đã đăng bị thay** (giữ danh sách đã phát hành trong `site/index.json` trước khi dựng để kiểm hash đã ghim).
 
-Tại lần kiểm tra ngày 2026-11-30, kho công khai chưa có workflow tự dựng/ký danh sách. Sau merge PR, người giữ kho phải dựng và ký lại index bằng khóa kho hiện có, rồi phát hành **cả `index.json` và `index.json.sig`**. Merge descriptor chưa tự cập nhật danh sách app. Xem quy trình hiện hành trong README của kho chính thức.
+Kho đã có [workflow kiểm/ký/phát hành](../../docs/automation.md). PR được kiểm mà không có khóa bí mật. Sau merge, job main ký bằng khóa kho hiện có, kiểm Ed25519 rồi commit và deploy **cả `index.json` và `index.json.sig`** nếu cấu hình GitHub đầy đủ. Merge descriptor chưa bảo đảm app có danh sách mới khi job hoặc deployment thất bại; xem [quy trình kiểm sau phát hành](../../docs/maintaining.md).
 
 ## Lập kho riêng (nguồn nội dung)
 

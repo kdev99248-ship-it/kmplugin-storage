@@ -29,6 +29,8 @@ Khi cài, app chọn cho mỗi khe bản **cao nhất** thoả mọi ràng buộ
 
 ## `deps/` và `kmplug pack --with-deps`
 
+**Với CLI 0.1.0 kèm kho:** ưu tiên `--lib <file.kmplug đã ký>` để giữ chữ ký gốc. Tùy chọn `--lib-key` bên dưới thuộc công cụ mới hơn, chưa có trong usage của binary đi kèm; không dùng nó với bản này. Xem [bảng CLI](cli.md).
+
 Để plugin cài được **không cần kho**, đóng kèm thư viện vào `deps/` của gói:
 
 ```
