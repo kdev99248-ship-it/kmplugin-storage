@@ -1,1 +1,1 @@
-{"algorithm":"ed25519","publicKey":"3Bm6TkkM27Z+++2o54sMTt/kfCEHDiQ0zzREDCs76WA=","signature":"xSXn18Q4r5g/uO8057qEUN7ANVJpkpCNb8m6pBRGFJ8NE4PmjoJcnOiD0ShcHMA3YrvqJ4Wr/k69e5D/6EynDg=="}
+{"algorithm":"ed25519","publicKey":"3Bm6TkkM27Z+++2o54sMTt/kfCEHDiQ0zzREDCs76WA=","signature":"T3SS3oh3MDQBq81ocvZoBMuSqhymHzuyhMpga2pyo3IMnPrwZFWuGA/oL6pKy9zCLUX9M15W0puphBE93CwOAw=="}

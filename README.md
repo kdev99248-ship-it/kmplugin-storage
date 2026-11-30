@@ -1,38 +1,32 @@
-# Kho plugin KMedia (kho chính thức)
+# Plugin KMedia — kho chính thức và tài liệu
 
-Kho chỉ là **danh sách**: mỗi plugin một file `plugins/<id>.json` có mô tả ngắn và link tải. File `.kmplug` nằm ở chỗ tác giả tự lo (GitHub / Codeberg Releases, trang riêng). CI của repo này tải từng gói, kiểm, rồi xuất `index.json` đã ký lên GitHub Pages; app KMedia đọc danh sách đó. Đặc tả: `plugin-sdk/spec.md` §11.
+Kho cung cấp danh sách plugin đã ký cùng hướng dẫn dành cho người cài và người viết plugin.
 
-Kho chính thức nhận **nguồn thư viện, mở rộng trình đọc và plugin thư viện**; **không nhận nguồn nội dung** (truyện online). Nguồn nội dung nằm ở kho do người khác lập.
+**Địa chỉ danh sách dùng trong app:**
 
-## Gửi plugin
-
-1. Đóng gói và ký plugin (`kmplug sign`), đăng file `.kmplug` ở chỗ của bạn, link `https` cố định cho từng phiên bản (không thay file sau khi đã gửi).
-2. Mở Pull Request thêm hoặc sửa **một** file `plugins/<id>.json`:
-
-```json
-{
-  "id": "io.github.alice.tratu",
-  "homepage": "https://github.com/alice/tratu",
-  "versions": [
-    {"url": "https://github.com/alice/tratu/releases/download/v1.1.0/tratu-1.1.0.kmplug", "released": "2026-12-01"},
-    {"url": "https://github.com/alice/tratu/releases/download/v1.0.0/tratu-1.0.0.kmplug", "released": "2026-11-25"}
-  ]
-}
+```text
+https://kdev99248-ship-it.github.io/kmplugin-storage/index.json
 ```
 
-Chỉ ghi `id`, link và ngày; tên, loại, tác giả, mô tả, quyền, phụ thuộc, `sha256`, `size`, khoá ký đều do CI lấy từ chính gói. Tuỳ chọn: `icon` (URL `https`), `languages`, `nsfw`.
+| Bạn muốn làm gì? | Đọc ở đâu |
+|---|---|
+| Cài, dùng, cập nhật hoặc gỡ plugin | [Hướng dẫn người dùng](docs/user-guide.md) |
+| Tạo plugin đầu tiên | [Bắt đầu với SDK](../plugin-sdk/docs/getting-started.md) |
+| Tra API, quyền, UI, đóng gói | [Bộ tài liệu viết plugin](../plugin-sdk/docs/README.md) |
+| Dùng khuôn màn duyệt và chi tiết sách | [Thư viện UI 1.1](../plugin-sdk/libraries/kmedia.ui.library/README.md) |
+| Gửi plugin vào kho | [Quy trình đóng góp](CONTRIBUTING.md) |
+| Cập nhật danh sách và chữ ký kho | [Hướng dẫn người giữ kho](docs/maintaining.md) |
 
-CI từ chối PR nếu: không tải được gói; gói sai đặc tả hoặc chưa ký; `id` khác tên file; các phiên bản ký bằng khoá khác nhau; là nguồn nội dung; hoặc **file sau một link đã đăng bị thay** (mỗi link được ghim bằng `sha256` từ lần đăng trước).
+## Kho chứa gì?
 
-## Thu hồi
+Mỗi plugin có một file `plugins/<id>.json` trỏ tới gói `.kmplug` do tác giả lưu tại URL HTTPS cố định. App đọc `index.json` và kiểm `index.json.sig`; bản ghi chứa phiên bản, quyền, phụ thuộc, SHA-256 và khóa ký của từng plugin. Thư viện cung cấp mã dùng chung, thường không có màn riêng để mở.
 
-Thêm `"revoked": {"reason": "…"}` vào cả plugin hoặc vào một phiên bản trong `versions`. Lần kiểm tra sau, app tắt bản đã cài bị thu hồi và hiện lý do.
+Kho chính thức nhận `library-source` (nguồn thư viện), `reader-extension` (mở rộng trình đọc) và `library` (thư viện dùng chung). `content-source` (nguồn truyện online) dùng kho riêng do cộng đồng quản lý; xem [hướng dẫn lập kho](../plugin-sdk/docs/repository.md).
 
-## Cho người giữ kho (làm một lần)
+## Bắt đầu nhanh
 
-1. Tạo khoá ký kho: `kmplug keygen kmedia-repo.key`. Giữ file này bí mật, sao lưu ở chỗ an toàn; mất khoá thì app không nhận danh sách mới nữa.
-2. Repo settings → Secrets: `KMPLUG_REPO_KEY` = nội dung file khoá. Variables: `KMPLUG_URL` = link tải bản `kmplug` cho Linux x86_64 (build từ mã KMedia: `cargo build --release -p bigtext-plugin --features cli --bin kmplug`). Pages: nguồn "GitHub Actions".
-3. Sửa `repo.json` (`homepage`).
-4. Trong app, đặt `OfficialRepo.URL` (`https://<chủ>.github.io/<repo>/index.json`) và `OfficialRepo.FINGERPRINT` (in ra ở bước 1) trong `android/core/data/.../plugin/PluginCatalog.kt`.
+Trong KMedia, mở **Tủ sách → ⋮ → Plugin → Kho plugin**, chọn plugin rồi xem quyền và phụ thuộc trước khi xác nhận cài. Nếu plugin yêu cầu máy chủ hoặc thông tin đăng nhập, mở cài đặt của plugin và điền thông tin của bạn. Không cần bật chế độ nhà phát triển để dùng gói đã ký.
 
-Chạy thử trên máy: `kmplug index <thư mục repo này> --official [--key kmedia-repo.key]` ghi `site/index.json` (+ `.sig`).
+Tác giả plugin bắt đầu từ [SDK](../plugin-sdk/README.md), chọn một [ví dụ](../plugin-sdk/examples/) rồi đóng gói và ký bằng `kmplug`. SDK gồm đặc tả, TypeScript, JSON Schema, ví dụ và bộ kiểm tra; việc chạy plugin cần KMedia trên Android.
+
+**Lưu ý khi gửi PR:** merge file mô tả chưa tự làm plugin xuất hiện trong app. Người giữ kho phải dựng và ký lại danh sách rồi phát hành cả `index.json` và `index.json.sig`. Xem [quy trình hiện tại](docs/maintaining.md).

@@ -3,6 +3,27 @@
   "version": 1,
   "name": "Kho KMedia",
   "homepage": "https://kdev99248-ship-it.github.io/kmplugin-storage/",
-  "updated": "2026-11-26T07:41:42Z",
-  "plugins": []
+  "updated": "2026-11-30T04:02:03Z",
+  "plugins": [
+    {
+      "id": "kmedia.ui.library",
+      "name": "Khuôn màn dùng chung",
+      "kind": "library",
+      "author": "KMedia",
+      "description": "Plugin UI native cho nguồn thư viện KMedia: màn duyệt thích ứng, danh sách và lưới lazy, kệ cuộn ngang, section, chip, thẻ sách và màn chi tiết.",
+      "key": "29ed96bd3f30554e",
+      "homepage": "https://github.com/kdev99248-ship-it/kmedia-ui-sdk",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "apiVersion": 1,
+          "url": "https://raw.githubusercontent.com/kdev99248-ship-it/kmedia-ui-sdk/v1.1.0/releases/kmedia.ui.library-1.1.0.kmplug",
+          "sha256": "08b04e06562d02a521755eb54c0f1f80bef15a462fc0faa0eb9bbcf70bfad095",
+          "size": 10228,
+          "permissions": [],
+          "released": "2026-11-30"
+        }
+      ]
+    }
+  ]
 }
