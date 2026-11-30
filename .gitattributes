@@ -1,0 +1,4 @@
+# Signed files must retain their exact bytes on Windows and GitHub.
+/index.json -text
+/index.json.sig -text
+/tools/kmplug/kmplug.exe binary

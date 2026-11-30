@@ -1,0 +1,131 @@
+name: Publish plugin index
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - plugins/**
+      - repo.json
+      - .github/workflows/publish-index.yml
+      - .github/scripts/**
+      - .github/tests/**
+      - .github/requirements.txt
+      - .gitattributes
+      - tools/kmplug/**
+  push:
+    branches: [main]
+    paths:
+      - plugins/**
+      - repo.json
+      - .github/workflows/publish-index.yml
+      - .github/scripts/**
+      - .github/tests/**
+      - .github/requirements.txt
+      - .gitattributes
+      - tools/kmplug/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-index-${{ github.event.pull_request.number || 'publish' }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: '1'
+
+jobs:
+  check:
+    name: Check plugin packages
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install signature verifier
+        run: python -m pip install --disable-pip-version-check -r .github/requirements.txt
+
+      - name: Test signature and signing guards
+        run: python -m unittest discover -s .github/tests -v
+
+      - name: Check packages against the trusted base index
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: python .github/scripts/build_index.py --baseline-ref "$env:BASE_REF"
+
+  publish:
+    name: Sign and publish index
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install signature verifier
+        run: python -m pip install --disable-pip-version-check -r .github/requirements.txt
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Test signature and signing guards
+        run: python -m unittest discover -s .github/tests -v
+
+      - name: Build, sign and verify the index
+        env:
+          KMPLUG_REPO_KEY: ${{ secrets.KMPLUG_REPO_KEY }}
+        run: python .github/scripts/build_index.py --sign
+
+      - name: Commit the signed pair to main
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.json index.json.sig
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot stage the signed index' }
+          git diff --cached --quiet
+          $changed = $LASTEXITCODE
+          if ($changed -gt 1) { throw 'Cannot inspect the staged index' }
+          if ($changed -eq 1) {
+            git commit -m 'Publish signed plugin index [skip ci]'
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot commit the signed index' }
+            git push origin HEAD:main
+            if ($LASTEXITCODE -ne 0) {
+              throw 'Cannot update main. Check branch permissions or rerun after a concurrent merge. No force push was attempted.'
+            }
+          }
+
+      - name: Upload the verified site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
