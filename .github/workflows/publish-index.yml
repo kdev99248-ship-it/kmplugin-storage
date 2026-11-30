@@ -77,11 +77,46 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check publisher configuration
+        id: publisher-config
+        shell: pwsh
+        env:
+          CLIENT_ID_VAR: ${{ vars.APP_CLIENT_ID }}
+          CLIENT_ID_SECRET: ${{ secrets.APP_CLIENT_ID }}
+          HAS_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY != '' }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $variablePresent = -not [string]::IsNullOrWhiteSpace($env:CLIENT_ID_VAR)
+          $secretPresent = -not [string]::IsNullOrWhiteSpace($env:CLIENT_ID_SECRET)
+          Write-Host "Repository: $env:GITHUB_REPOSITORY"
+          Write-Host "Ref: $env:GITHUB_REF"
+          Write-Host "Run: $env:GITHUB_RUN_ID; attempt: $env:GITHUB_RUN_ATTEMPT"
+          Write-Host "APP_CLIENT_ID in Variables: $variablePresent"
+          Write-Host "APP_CLIENT_ID in Secrets: $secretPresent"
+          Write-Host "APP_PRIVATE_KEY available: $env:HAS_PRIVATE_KEY"
+          if (-not $variablePresent -and -not $secretPresent) {
+            throw 'APP_CLIENT_ID is unavailable in both Variables and Secrets for this job. Check the repository and ref printed above.'
+          }
+          if ($env:HAS_PRIVATE_KEY -ne 'true') {
+            throw 'APP_PRIVATE_KEY is unavailable in this job. Add the GitHub App PEM as a secret in this repository or the github-pages environment.'
+          }
+          if ($variablePresent) {
+            $clientId = $env:CLIENT_ID_VAR.Trim()
+            Write-Host 'Client ID source: Variables'
+          } else {
+            $clientId = $env:CLIENT_ID_SECRET.Trim()
+            Write-Host 'Client ID source: Secrets'
+          }
+          if ($clientId.Contains("`r") -or $clientId.Contains("`n")) {
+            throw 'APP_CLIENT_ID must be a single line.'
+          }
+          "client-id=$clientId" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
       - name: Create publisher token
         id: publisher-token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.APP_CLIENT_ID }}
+          client-id: ${{ steps.publisher-config.outputs.client-id }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
       - uses: actions/checkout@v6
