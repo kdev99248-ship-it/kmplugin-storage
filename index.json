@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Kho KMedia",
   "homepage": "https://kdev99248-ship-it.github.io/kmplugin-storage/",
-  "updated": "2026-11-30T04:02:03Z",
+  "updated": "2026-11-30T05:01:25Z",
   "plugins": [
     {
       "id": "kmedia.ui.library",
