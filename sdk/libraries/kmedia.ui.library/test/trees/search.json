@@ -1,0 +1,64 @@
+{
+  "children": [
+    {
+      "id": "lib.q",
+      "label": "Tìm sách",
+      "placeholder": "Tên sách",
+      "singleLine": true,
+      "type": "textField",
+      "value": "kiếm"
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "id": "lib.view",
+              "text": "Xem dạng danh sách",
+              "type": "button",
+              "variant": "text"
+            },
+            {
+              "columns": 6,
+              "id": "lib.grid",
+              "items": [
+                {
+                  "id": "i0",
+                  "image": "https://covers.test/3.jpg",
+                  "subtitle": "Tác giả 3",
+                  "title": "Kiếm lai"
+                }
+              ],
+              "more": false,
+              "type": "imageGrid",
+              "adaptive": true,
+              "minCellWidth": 144
+            }
+          ],
+          "gap": 4,
+          "type": "column"
+        }
+      ],
+      "id": "lib.tabs",
+      "selected": "all",
+      "tabs": [
+        {
+          "id": "all",
+          "title": "Tất cả"
+        },
+        {
+          "id": "plain",
+          "title": "Không bìa"
+        },
+        {
+          "id": "broken",
+          "title": "Hỏng"
+        }
+      ],
+      "type": "tabs"
+    }
+  ],
+  "gap": 12,
+  "padding": 16,
+  "type": "column"
+}

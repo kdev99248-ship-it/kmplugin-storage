@@ -1,0 +1,53 @@
+{
+  "children": [
+    {
+      "id": "lib.q",
+      "label": "Tìm sách",
+      "placeholder": "Tên sách",
+      "singleLine": true,
+      "type": "textField",
+      "value": ""
+    },
+    {
+      "children": [
+        {
+          "id": "lib.list",
+          "items": [
+            {
+              "id": "i0",
+              "subtitle": "Bản TXT",
+              "title": "Không bìa một",
+              "trailing": "TXT"
+            },
+            {
+              "id": "i1",
+              "title": "Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài Không bìa hai với tên rất dài…"
+            }
+          ],
+          "more": false,
+          "type": "list"
+        }
+      ],
+      "id": "lib.tabs",
+      "selected": "plain",
+      "tabs": [
+        {
+          "id": "all",
+          "title": "Tất cả"
+        },
+        {
+          "id": "plain",
+          "title": "Không bìa"
+        },
+        {
+          "id": "broken",
+          "title": "Hỏng"
+        }
+      ],
+      "type": "tabs"
+    }
+  ],
+  "gap": 12,
+  "padding": 16,
+  "type": "column"
+}

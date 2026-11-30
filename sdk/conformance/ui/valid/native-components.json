@@ -1,0 +1,41 @@
+{
+  "type": "column",
+  "gap": 16,
+  "children": [
+    {
+      "type": "section",
+      "title": "Khám phá",
+      "subtitle": "Các truyện mới cập nhật",
+      "action": {"id": "see-all", "text": "Xem tất cả"},
+      "children": [
+        {
+          "type": "row",
+          "gap": 8,
+          "children": [
+            {"type": "chip", "id": "filter-all", "label": "Tất cả", "kind": "filter", "selected": true},
+            {"type": "chip", "id": "open-link", "label": "Mở link", "kind": "assist", "icon": "search"}
+          ]
+        },
+        {
+          "type": "shelf",
+          "id": "recent",
+          "title": "Đọc gần đây",
+          "items": [
+            {"id": "story-1", "title": "Truyện thứ nhất", "image": "https://example.com/cover.jpg"},
+            {"id": "story-2", "title": "Truyện thứ hai", "subtitle": "Tác giả"}
+          ],
+          "itemWidth": 152
+        }
+      ]
+    },
+    {
+      "type": "imageGrid",
+      "id": "catalog",
+      "adaptive": true,
+      "minCellWidth": 144,
+      "columns": 6,
+      "items": [{"id": "story-3", "title": "Truyện bìa", "image": "https://example.com/cover-2.jpg"}]
+    },
+    {"type": "itemCard", "id": "featured", "item": {"id": "story-4", "title": "Truyện nổi bật", "subtitle": "Tác giả", "trailing": "Mới"}}
+  ]
+}

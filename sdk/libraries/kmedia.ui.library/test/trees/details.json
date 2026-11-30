@@ -1,0 +1,66 @@
+{
+  "children": [
+    {
+      "aspect": 0.66,
+      "description": "Kiếm lai",
+      "type": "image",
+      "url": "https://covers.test/3.jpg"
+    },
+    {
+      "style": "title",
+      "text": "Kiếm lai",
+      "type": "text"
+    },
+    {
+      "style": "caption",
+      "text": "Tác giả 3",
+      "tone": "secondary",
+      "type": "text"
+    },
+    {
+      "style": "caption",
+      "text": "Bộ: Bộ thử #2",
+      "type": "text"
+    },
+    {
+      "maxLines": 2,
+      "style": "caption",
+      "text": "thử · mẫu",
+      "tone": "secondary",
+      "type": "text"
+    },
+    {
+      "maxLines": 12,
+      "style": "body",
+      "text": "Dòng một\nDòng & hai",
+      "type": "text"
+    },
+    {
+      "children": [
+        {
+          "id": "download:epub",
+          "text": "Tải EPUB",
+          "type": "button",
+          "variant": "filled"
+        },
+        {
+          "id": "download:txt",
+          "text": "Tải TXT",
+          "type": "button",
+          "variant": "outlined"
+        },
+        {
+          "id": "fav",
+          "text": "Yêu thích",
+          "type": "button",
+          "variant": "outlined"
+        }
+      ],
+      "gap": 8,
+      "type": "row"
+    }
+  ],
+  "gap": 12,
+  "padding": 16,
+  "type": "column"
+}

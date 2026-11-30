@@ -1,0 +1,28 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "kmedia.calibre",
+  "name": "Calibre",
+  "version": "1.0.0",
+  "kind": "library-source",
+  "description": "Duyệt, tìm và tải sách từ máy chủ nội dung của Calibre vào Tủ sách; đồng bộ tiến độ đọc hai chiều qua một cột tuỳ chỉnh của Calibre.",
+  "author": {"name": "KMedia"},
+  "license": "MIT",
+  "main": "main.js",
+  "permissions": ["network:user-host", "library.import"],
+  "dependencies": {"kmedia.ui.library": "^1.0.0"},
+  "contributes": {
+    "librarySource": {"title": "Calibre", "needsServer": true, "capabilities": ["browse", "search", "download", "pushProgress", "pullProgress"]},
+    "screens": [{"id": "home", "title": "Calibre", "entry": true}, {"id": "book", "title": "Sách"}],
+    "settings": {
+      "fields": [
+        {"key": "server", "type": "server", "title": "Địa chỉ máy chủ Calibre", "placeholder": "http://192.168.1.10:8080"},
+        {"key": "library", "type": "text", "title": "Thư viện", "description": "Mã thư viện trên máy chủ; để trống để dùng thư viện mặc định", "placeholder": "Calibre_Library"},
+        {"key": "user", "type": "text", "title": "Tên đăng nhập", "description": "Để trống nếu máy chủ không cần đăng nhập"},
+        {"key": "password", "type": "secret", "title": "Mật khẩu"},
+        {"key": "progressColumn", "type": "text", "title": "Cột lưu % đã đọc", "description": "Cột tuỳ chỉnh kiểu số nguyên hoặc số thực (0–100); để trống thì không đồng bộ tiến độ", "default": "#progress"},
+        {"key": "syncColumn", "type": "text", "title": "Cột lưu vị trí chính xác", "description": "Tuỳ chọn: cột chữ dài để KMedia lưu vị trí và thời điểm đọc", "placeholder": "#kmedia_sync"}
+      ]
+    }
+  }
+}

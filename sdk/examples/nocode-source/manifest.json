@@ -1,0 +1,14 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.truyenmau",
+  "name": "Truyện Mẫu",
+  "version": "1.0.0",
+  "kind": "content-source",
+  "description": "Mẫu nguồn truyện chữ không cần code: chỉ khai báo URL và CSS selector trong source.json. truyenmau.example.org là trang giả.",
+  "author": {"name": "KMedia examples"},
+  "license": "MIT",
+  "source": "source.json",
+  "languages": ["vi"],
+  "permissions": ["network:truyenmau.example.org"]
+}

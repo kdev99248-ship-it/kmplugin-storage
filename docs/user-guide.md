@@ -61,4 +61,4 @@ Nếu kho thu hồi phiên bản đã cài, app tắt bản đó khi nhận danh
 | Cài xong không có màn mở | Kiểm tra loại plugin; thư viện không có màn riêng, mở rộng trình đọc xuất hiện trong sách. |
 | Thiếu quyền/không truy cập được máy chủ | Kiểm tra quyền plugin, cấu hình máy chủ và thông tin đăng nhập. |
 
-Tác giả cần chạy thử code, xem [Bắt đầu với SDK](../../plugin-sdk/docs/getting-started.md).
+Tác giả cần chạy thử code, xem [Bắt đầu với SDK](../sdk/docs/getting-started.md).

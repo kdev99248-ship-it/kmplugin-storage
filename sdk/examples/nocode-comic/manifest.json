@@ -1,0 +1,14 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.truyentranhmau",
+  "name": "Truyện Tranh Mẫu",
+  "version": "1.0.0",
+  "kind": "content-source",
+  "description": "Mẫu nguồn truyện tranh không cần code: khai báo URL và CSS selector, app tải ảnh từng chương và gộp thành file CBZ. truyentranhmau.example.org là trang giả.",
+  "author": {"name": "KMedia examples"},
+  "license": "MIT",
+  "source": "source.json",
+  "languages": ["vi"],
+  "permissions": ["network:truyentranhmau.example.org", "network:img.truyentranhmau.example.org"]
+}

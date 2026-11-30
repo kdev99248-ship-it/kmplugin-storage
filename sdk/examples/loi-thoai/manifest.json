@@ -1,0 +1,19 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.loithoai",
+  "name": "Lời thoại và ghi chú",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Mẫu cho ba điểm mở rộng của trình đọc: tô màu lời thoại trong ngoặc kép trên mỗi trang (highlighter), xuất highlight và ghi chú thành Markdown (exporter), nhập file HTML thành sách TXT (importer).",
+  "author": {"name": "KMedia examples"},
+  "license": "MIT",
+  "main": "main.js",
+  "languages": ["vi"],
+  "permissions": ["reader.decorate", "files.read"],
+  "contributes": {
+    "highlighters": [{"id": "dialogue", "title": "Tô lời thoại"}],
+    "exporters": [{"id": "markdown", "title": "Ghi chú (Markdown)", "mimeType": "text/markdown"}],
+    "importers": [{"id": "html", "title": "HTML thành sách", "mimeTypes": ["text/html"]}]
+  }
+}

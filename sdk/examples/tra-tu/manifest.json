@@ -1,0 +1,53 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.tratu",
+  "name": "Tra từ",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Chọn một từ trong sách rồi bấm Tra để xem mục từ trong một wiki từ điển (mặc định Wiktionary tiếng Việt), hiện ở một bảng trên trang.",
+  "author": {
+    "name": "KMedia examples"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "languages": [
+    "vi"
+  ],
+  "permissions": [
+    "network:user-host"
+  ],
+  "contributes": {
+    "selectionActions": [
+      {
+        "id": "lookup",
+        "title": "Tra"
+      }
+    ],
+    "panels": [
+      {
+        "id": "meaning",
+        "title": "Nghĩa"
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "key": "server",
+          "type": "server",
+          "title": "Địa chỉ wiki từ điển",
+          "description": "Wiki chạy MediaWiki (có /w/api.php)",
+          "placeholder": "https://vi.wiktionary.org"
+        },
+        {
+          "key": "maxChars",
+          "type": "number",
+          "title": "Độ dài tối đa của mục từ (ký tự)",
+          "min": 200,
+          "max": 4000,
+          "default": 1200
+        }
+      ]
+    }
+  }
+}

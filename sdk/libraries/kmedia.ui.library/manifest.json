@@ -1,0 +1,21 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "kmedia.ui.library",
+  "name": "Khuôn màn dùng chung",
+  "version": "1.1.0",
+  "kind": "library",
+  "description": "Plugin UI native cho nguồn thư viện KMedia: màn duyệt thích ứng, danh sách và lưới lazy, kệ cuộn ngang, section, chip, thẻ sách và màn chi tiết.",
+  "author": {"name": "KMedia"},
+  "license": "MIT",
+  "main": "main.js",
+  "exports": {
+    ".": "main.js",
+    "./browse": "browse.js",
+    "./grid": "grid.js",
+    "./components": "components.js",
+    "./details": "details.js",
+    "./status": "status.js",
+    "./text": "text.js"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.imagecompose",
+  "name": "Truyện tranh ghép ảnh mẫu",
+  "version": "1.0.0",
+  "kind": "content-source",
+  "description": "Ví dụ tự tạo: khôi phục bốn ô màu bị xáo bằng image.compose, không cần mạng.",
+  "author": {
+    "name": "KMedia examples"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "permissions": [],
+  "contributes": {
+    "contentSource": {
+      "type": "comic",
+      "title": "Truyện tranh ghép ảnh mẫu"
+    }
+  }
+}

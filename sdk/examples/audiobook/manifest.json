@@ -1,0 +1,22 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.sachnoi",
+  "name": "Sách nói",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Mẫu sách nói: đọc danh sách file âm thanh từ máy chủ của bạn (audiobooks.json), phát nền với nút điều khiển trên màn hình khoá, và đọc to một đoạn chữ bằng giọng của app.",
+  "author": {"name": "KMedia examples"},
+  "license": "MIT",
+  "main": "main.js",
+  "languages": ["vi"],
+  "permissions": ["network:user-host", "media", "speech"],
+  "contributes": {
+    "screens": [{"id": "home", "title": "Sách nói", "entry": true}],
+    "settings": {
+      "fields": [
+        {"key": "server", "type": "server", "title": "Địa chỉ máy chủ", "description": "Trả về JSON ở /audiobooks.json: [{\"title\", \"author\", \"url\"}]; url có thể là đường dẫn tương đối", "placeholder": "http://192.168.1.10:8080"}
+      ]
+    }
+  }
+}

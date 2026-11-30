@@ -1,0 +1,21 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.resolveurl",
+  "name": "Nguồn truyện mẫu nhận link",
+  "version": "1.0.0",
+  "kind": "content-source",
+  "description": "Nguồn minh hoạ cách nhận URL truyện và chương cụ thể.",
+  "author": {"name": "KMedia examples"},
+  "license": "MIT",
+  "main": "main.js",
+  "permissions": ["network:fiction.example.org"],
+  "contributes": {
+    "contentSource": {
+      "type": "text",
+      "title": "Nguồn truyện mẫu",
+      "baseUrl": "https://fiction.example.org",
+      "urlPatterns": ["https://fiction.example.org/truyen/*"]
+    }
+  }
+}

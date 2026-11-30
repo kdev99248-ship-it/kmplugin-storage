@@ -1,0 +1,13 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "kmedia.compat.vbook",
+  "name": "Tương thích vBook",
+  "version": "1.0.0",
+  "kind": "library",
+  "description": "Lớp tương thích API vBook trên API plugin có quyền của KMedia.",
+  "author": {"name": "KMedia"},
+  "license": "MIT",
+  "main": "main.js",
+  "exports": {".": "main.js"}
+}

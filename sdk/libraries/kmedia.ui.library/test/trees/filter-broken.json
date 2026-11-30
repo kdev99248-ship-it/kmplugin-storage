@@ -1,0 +1,46 @@
+{
+  "children": [
+    {
+      "id": "lib.q",
+      "label": "Tìm sách",
+      "placeholder": "Tên sách",
+      "singleLine": true,
+      "type": "textField",
+      "value": ""
+    },
+    {
+      "children": [
+        {
+          "action": {
+            "id": "lib.retry",
+            "text": "Thử lại"
+          },
+          "kind": "error",
+          "text": "Không kết nối được máy chủ. Kiểm tra mạng và địa chỉ máy chủ.",
+          "title": "Không tải được",
+          "type": "status"
+        }
+      ],
+      "id": "lib.tabs",
+      "selected": "broken",
+      "tabs": [
+        {
+          "id": "all",
+          "title": "Tất cả"
+        },
+        {
+          "id": "plain",
+          "title": "Không bìa"
+        },
+        {
+          "id": "broken",
+          "title": "Hỏng"
+        }
+      ],
+      "type": "tabs"
+    }
+  ],
+  "gap": 12,
+  "padding": 16,
+  "type": "column"
+}

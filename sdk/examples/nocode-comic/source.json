@@ -1,0 +1,34 @@
+{
+  "type": "comic",
+  "title": "Truyện Tranh Mẫu",
+  "baseUrl": "https://truyentranhmau.example.org",
+  "popular": {
+    "url": "/truyen-hot?page={page}",
+    "list": ".comic-list .item",
+    "fields": {"id": "a.name@href", "title": "a.name", "cover": "img@src", "author": ".author"},
+    "hasMore": ".pagination a.next"
+  },
+  "search": {
+    "url": "/tim-kiem?q={query}&page={page}",
+    "list": ".comic-list .item",
+    "fields": {"id": "a.name@href", "title": "a.name", "cover": "img@src"},
+    "hasMore": ".pagination a.next"
+  },
+  "details": {
+    "url": "{id}",
+    "fields": {"title": "h1.title", "author": ".info .author", "cover": ".cover img@src", "description": ".summary@html", "status": ".info .status"},
+    "statusMap": {"Hoàn thành": "completed", "Đang tiến hành": "ongoing"}
+  },
+  "chapters": {
+    "url": "{id}",
+    "list": "ul.chapters li",
+    "fields": {"id": "a@href", "title": "a"},
+    "reverse": true
+  },
+  "chapter": {
+    "url": "{chapterId}",
+    "title": "h2.chapter-title",
+    "images": "#reader img@data-src"
+  },
+  "imageHeaders": {"Referer": "https://truyentranhmau.example.org/"}
+}

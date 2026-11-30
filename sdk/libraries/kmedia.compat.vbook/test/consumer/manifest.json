@@ -1,0 +1,14 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.test.vbookcompat",
+  "name": "Thử tương thích vBook",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Consumer kiểm hợp đồng của thư viện tương thích vBook.",
+  "author": {"name": "KMedia tests"},
+  "license": "MIT",
+  "main": "main.js",
+  "dependencies": {"kmedia.compat.vbook": "^1.0.0"},
+  "contributes": {"toolbarButtons": [{"id": "contract", "title": "Contract"}]}
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ui.schema.json",
+  "title": "KMedia plugin UI tree returned by render() (spec §8)",
+  "$ref": "#/$defs/node",
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,64}$"},
+    "tone": {"enum": ["primary", "secondary", "error", "neutral"]},
+    "size": {"type": "integer", "minimum": 0, "maximum": 32},
+    "url": {"type": "string", "maxLength": 2000, "pattern": "^https?://"},
+    "asset": {"type": "string", "maxLength": 200, "pattern": "^assets/[A-Za-z0-9_./-]+\\.(png|webp|jpe?g)$"},
+    "children": {"type": "array", "maxItems": 200, "items": {"$ref": "#/$defs/node"}},
+    "listItem": {
+      "type": "object",
+      "required": ["id", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "maxLength": 300},
+        "subtitle": {"type": "string", "maxLength": 300},
+        "image": {"$ref": "#/$defs/url"},
+        "trailing": {"type": "string", "maxLength": 40},
+        "progress": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["column", "row", "text", "image", "button", "textField", "switch", "slider", "list", "imageGrid", "card", "tabs", "progress", "status", "divider", "spacer", "section", "shelf", "chip", "itemCard"]},
+        "id": {"$ref": "#/$defs/id"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"enum": ["column", "row"]}}}, "then": {
+          "required": ["children"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "children": {"$ref": "#/$defs/children"}, "gap": {"$ref": "#/$defs/size"}, "padding": {"$ref": "#/$defs/size"}, "align": {"enum": ["start", "center", "end", "stretch"]}}
+        }},
+        {"if": {"properties": {"type": {"const": "text"}}}, "then": {
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "text": {"type": "string", "maxLength": 20000}, "style": {"enum": ["title", "body", "caption", "label"]}, "tone": {"$ref": "#/$defs/tone"}, "maxLines": {"type": "integer", "minimum": 1, "maximum": 1000}}
+        }},
+        {"if": {"properties": {"type": {"const": "image"}}}, "then": {
+          "oneOf": [{"required": ["url"]}, {"required": ["asset"]}, {"required": ["handle"]}],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "handle": {"type": "string", "pattern": "^img_[a-f0-9]{32}$"}, "url": {"$ref": "#/$defs/url"}, "asset": {"$ref": "#/$defs/asset"}, "aspect": {"type": "number", "exclusiveMinimum": 0, "maximum": 10}, "description": {"type": "string", "maxLength": 200}}
+        }},
+        {"if": {"properties": {"type": {"const": "button"}}}, "then": {
+          "required": ["id", "text"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "text": {"type": "string", "maxLength": 60}, "variant": {"enum": ["filled", "outlined", "text"]}, "icon": {"type": "string", "pattern": "^[a-z_]{1,40}$"}, "enabled": {"type": "boolean"}, "tone": {"$ref": "#/$defs/tone"}}
+        }},
+        {"if": {"properties": {"type": {"const": "textField"}}}, "then": {
+          "required": ["id", "label"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "label": {"type": "string", "maxLength": 60}, "value": {"type": "string", "maxLength": 10000}, "placeholder": {"type": "string", "maxLength": 100}, "secret": {"type": "boolean"}, "singleLine": {"type": "boolean"}}
+        }},
+        {"if": {"properties": {"type": {"const": "switch"}}}, "then": {
+          "required": ["id", "label", "checked"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "label": {"type": "string", "maxLength": 100}, "checked": {"type": "boolean"}}
+        }},
+        {"if": {"properties": {"type": {"const": "slider"}}}, "then": {
+          "required": ["id", "value", "min", "max"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "label": {"type": "string", "maxLength": 100}, "value": {"type": "number"}, "min": {"type": "number"}, "max": {"type": "number"}, "step": {"type": "number", "exclusiveMinimum": 0}}
+        }},
+        {"if": {"properties": {"type": {"const": "list"}}}, "then": {
+          "required": ["id", "items"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "items": {"type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/listItem"}}, "more": {"type": "boolean"}}
+        }},
+        {"if": {"properties": {"type": {"const": "imageGrid"}}}, "then": {
+          "required": ["id", "items"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "items": {"type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/listItem", "required": ["image"]}}, "columns": {"type": "integer", "minimum": 2, "maximum": 6}, "more": {"type": "boolean"}, "adaptive": {"type": "boolean"}, "minCellWidth": {"type": "integer", "minimum": 96, "maximum": 280}}
+        }},
+        {"if": {"properties": {"type": {"const": "card"}}}, "then": {
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "title": {"type": "string", "maxLength": 200}, "children": {"$ref": "#/$defs/children"}}
+        }},
+        {"if": {"properties": {"type": {"const": "tabs"}}}, "then": {
+          "required": ["id", "tabs", "selected"],
+          "additionalProperties": false,
+          "properties": {
+            "type": true, "id": true,
+            "tabs": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "object", "required": ["id", "title"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"type": "string", "maxLength": 40}}}},
+            "selected": {"$ref": "#/$defs/id"},
+            "children": {"$ref": "#/$defs/children"}
+          }
+        }},
+        {"if": {"properties": {"type": {"const": "progress"}}}, "then": {
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "value": {"type": "number", "minimum": 0, "maximum": 1}, "label": {"type": "string", "maxLength": 100}}
+        }},
+        {"if": {"properties": {"type": {"const": "status"}}}, "then": {
+          "required": ["kind", "title"],
+          "additionalProperties": false,
+          "properties": {
+            "type": true, "id": true,
+            "kind": {"enum": ["empty", "error", "loading"]},
+            "title": {"type": "string", "maxLength": 100},
+            "text": {"type": "string", "maxLength": 500},
+            "action": {"type": "object", "required": ["id", "text"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/id"}, "text": {"type": "string", "maxLength": 40}}}
+          }
+        }},
+        {"if": {"properties": {"type": {"enum": ["divider", "spacer"]}}}, "then": {
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "size": {"$ref": "#/$defs/size"}}
+        }},
+        {"if": {"properties": {"type": {"const": "section"}}}, "then": {
+          "required": ["title", "children"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "title": {"type": "string", "maxLength": 200}, "subtitle": {"type": "string", "maxLength": 500}, "children": {"$ref": "#/$defs/children"}, "action": {"type": "object", "required": ["id", "text"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/id"}, "text": {"type": "string", "maxLength": 40}}}}
+        }},
+        {"if": {"properties": {"type": {"const": "shelf"}}}, "then": {
+          "required": ["id", "items"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": true, "title": {"type": "string", "maxLength": 200}, "items": {"type": "array", "maxItems": 500, "items": {"$ref": "#/$defs/listItem"}}, "more": {"type": "boolean"}, "itemWidth": {"type": "integer", "minimum": 96, "maximum": 240}}
+        }},
+        {"if": {"properties": {"type": {"const": "chip"}}}, "then": {
+          "required": ["id", "label"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": {"$ref": "#/$defs/id"}, "label": {"type": "string", "maxLength": 60}, "kind": {"enum": ["assist", "filter"]}, "selected": {"type": "boolean"}, "enabled": {"type": "boolean"}, "icon": {"type": "string", "pattern": "^[a-z_]{1,40}$"}}
+        }},
+        {"if": {"properties": {"type": {"const": "itemCard"}}}, "then": {
+          "required": ["id", "item"],
+          "additionalProperties": false,
+          "properties": {"type": true, "id": {"$ref": "#/$defs/id"}, "item": {"$ref": "#/$defs/listItem"}}
+        }}
+      ]
+    }
+  }
+}

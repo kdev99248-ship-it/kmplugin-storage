@@ -1,0 +1,34 @@
+{
+  "type": "text",
+  "title": "Truyện Mẫu",
+  "baseUrl": "https://truyenmau.example.org",
+  "popular": {
+    "url": "/danh-sach/truyen-hot?page={page}",
+    "list": ".list-truyen .row",
+    "fields": {"id": "h3.title a@href", "title": "h3.title a", "cover": "img.cover@src", "author": ".author"},
+    "hasMore": ".pagination li.next a"
+  },
+  "search": {
+    "url": "/tim-kiem?tukhoa={query}&page={page}",
+    "list": ".list-truyen .row",
+    "fields": {"id": "h3.title a@href", "title": "h3.title a", "cover": "img.cover@src", "author": ".author"},
+    "hasMore": ".pagination li.next a"
+  },
+  "details": {
+    "url": "{id}",
+    "fields": {"title": "h3.title", "author": ".info a[itemprop=author]", "cover": ".book img@src", "description": ".desc-text@html", "status": ".info .text-success", "genres": ".info a[itemprop=genre]"},
+    "statusMap": {"Full": "completed", "Đang ra": "ongoing"}
+  },
+  "chapters": {
+    "url": "{id}",
+    "list": "#list-chapter ul.list-chapter li",
+    "fields": {"id": "a@href", "title": "a"},
+    "next": ".pagination li.next a@href"
+  },
+  "chapter": {
+    "url": "{chapterId}",
+    "title": ".chapter-title",
+    "content": "#chapter-c",
+    "remove": ["script", ".ads", "div[id^=ads]"]
+  }
+}

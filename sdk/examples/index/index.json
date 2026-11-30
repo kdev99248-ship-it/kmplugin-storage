@@ -1,0 +1,78 @@
+{
+  "format": "kmplug-index",
+  "version": 1,
+  "name": "Kho mẫu",
+  "homepage": "https://example.github.io/kmedia-plugins/",
+  "updated": "2026-11-25T08:00:00Z",
+  "plugins": [
+    {
+      "id": "kmedia.ui.library",
+      "name": "Khuôn màn dùng chung",
+      "kind": "library",
+      "author": "KMedia",
+      "description": "Plugin thư viện chính thức: lưới bìa có lọc, màn chi tiết sách, form đăng nhập máy chủ.",
+      "key": "9b1c0e7a5d3f2b48",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/example/kmedia-ui-library/releases/download/v1.0.0/kmedia.ui.library-1.0.0.kmplug",
+          "sha256": "5f1e0c3b7a9d2e4f6081a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7",
+          "size": 4210,
+          "permissions": [],
+          "released": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "kmedia.calibre",
+      "name": "Calibre",
+      "kind": "library-source",
+      "author": "KMedia",
+      "description": "Duyệt, tìm và tải sách từ máy chủ nội dung của Calibre; đồng bộ tiến độ đọc.",
+      "key": "9b1c0e7a5d3f2b48",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/example/calibre/releases/download/v1.0.0/calibre-1.0.0.kmplug",
+          "sha256": "0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+          "size": 18342,
+          "permissions": ["network:user-host", "library.import"],
+          "dependencies": {"kmedia.ui.library": "^1.0.0"},
+          "released": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "io.github.example.tratu",
+      "name": "Tra từ",
+      "kind": "reader-extension",
+      "author": "KMedia examples",
+      "description": "Chọn một từ trong sách rồi bấm Tra để xem nghĩa.",
+      "key": "47e0a8c2d91f3b65",
+      "languages": ["vi"],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://codeberg.org/example/tratu/releases/download/v1.0.0/tratu-1.0.0.kmplug",
+          "sha256": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+          "size": 2048,
+          "permissions": ["network:user-host"],
+          "released": "2026-11-25"
+        },
+        {
+          "version": "0.9.0",
+          "apiVersion": 1,
+          "url": "https://codeberg.org/example/tratu/releases/download/v0.9.0/tratu-0.9.0.kmplug",
+          "sha256": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+          "size": 1990,
+          "permissions": ["network:user-host"],
+          "released": "2026-11-20",
+          "revoked": {"reason": "Gửi từ đang tra tới máy chủ không khai báo."}
+        }
+      ]
+    }
+  ]
+}

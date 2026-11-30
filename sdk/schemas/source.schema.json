@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "KMedia no-code content source, source.json (spec §6.3)",
+  "type": "object",
+  "required": ["type", "title", "baseUrl", "details", "chapters", "chapter"],
+  "anyOf": [{"required": ["popular"]}, {"required": ["latest"]}, {"required": ["search"]}],
+  "additionalProperties": false,
+  "properties": {
+    "type": {"enum": ["text", "comic"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 40},
+    "baseUrl": {"type": "string", "pattern": "^https://[a-z0-9.-]+(:[0-9]+)?$"},
+    "charset": {"type": "string", "maxLength": 20},
+    "headers": {"type": "object", "maxProperties": 8, "additionalProperties": {"type": "string", "maxLength": 300}},
+    "imageHeaders": {"type": "object", "maxProperties": 8, "additionalProperties": {"type": "string", "maxLength": 300}, "description": "type comic: headers for downloading images (default Referer = baseUrl)"},
+    "popular": {"$ref": "#/$defs/listPage"},
+    "latest": {"$ref": "#/$defs/listPage"},
+    "search": {"$ref": "#/$defs/listPage"},
+    "details": {
+      "type": "object",
+      "required": ["url", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"$ref": "#/$defs/urlTemplate"},
+        "fields": {
+          "type": "object",
+          "required": ["title"],
+          "additionalProperties": false,
+          "properties": {
+            "title": {"$ref": "#/$defs/selector"},
+            "author": {"$ref": "#/$defs/selector"},
+            "cover": {"$ref": "#/$defs/selector"},
+            "description": {"$ref": "#/$defs/selector"},
+            "status": {"$ref": "#/$defs/selector"},
+            "genres": {"$ref": "#/$defs/selector"}
+          }
+        },
+        "statusMap": {"type": "object", "additionalProperties": {"enum": ["ongoing", "completed", "unknown"]}}
+      }
+    },
+    "chapters": {
+      "type": "object",
+      "required": ["url", "list", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"$ref": "#/$defs/urlTemplate"},
+        "list": {"$ref": "#/$defs/selector"},
+        "fields": {
+          "type": "object",
+          "required": ["id", "title"],
+          "additionalProperties": false,
+          "properties": {"id": {"$ref": "#/$defs/selector"}, "title": {"$ref": "#/$defs/selector"}}
+        },
+        "next": {"$ref": "#/$defs/selector"},
+        "reverse": {"type": "boolean"}
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "required": ["url"],
+      "anyOf": [{"required": ["content"]}, {"required": ["images"]}],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"$ref": "#/$defs/urlTemplate"},
+        "title": {"$ref": "#/$defs/selector"},
+        "content": {"$ref": "#/$defs/selector"},
+        "images": {"$ref": "#/$defs/selector", "description": "type comic: selector of the page images, `@attr` names the attribute (default src), e.g. #reader img@data-src"},
+        "remove": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/selector"}},
+        "next": {"$ref": "#/$defs/selector"}
+      }
+    }
+  },
+  "$defs": {
+    "urlTemplate": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^(/|https://|\\{id\\}|\\{chapterId\\})[^\\s]*$"
+    },
+    "selector": {"type": "string", "minLength": 1, "maxLength": 300},
+    "listPage": {
+      "type": "object",
+      "required": ["url", "list", "fields"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"$ref": "#/$defs/urlTemplate"},
+        "list": {"$ref": "#/$defs/selector"},
+        "fields": {
+          "type": "object",
+          "required": ["id", "title"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {"$ref": "#/$defs/selector"},
+            "title": {"$ref": "#/$defs/selector"},
+            "cover": {"$ref": "#/$defs/selector"},
+            "author": {"$ref": "#/$defs/selector"},
+            "subtitle": {"$ref": "#/$defs/selector"}
+          }
+        },
+        "hasMore": {"$ref": "#/$defs/selector"}
+      }
+    }
+  }
+}

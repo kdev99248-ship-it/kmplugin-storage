@@ -1,0 +1,42 @@
+{
+  "children": [
+    {
+      "id": "lib.q",
+      "label": "Tìm sách",
+      "placeholder": "Tên sách",
+      "singleLine": true,
+      "type": "textField",
+      "value": "không có"
+    },
+    {
+      "children": [
+        {
+          "kind": "empty",
+          "text": "Không có kết quả cho \"không có\".",
+          "title": "Không tìm thấy",
+          "type": "status"
+        }
+      ],
+      "id": "lib.tabs",
+      "selected": "all",
+      "tabs": [
+        {
+          "id": "all",
+          "title": "Tất cả"
+        },
+        {
+          "id": "plain",
+          "title": "Không bìa"
+        },
+        {
+          "id": "broken",
+          "title": "Hỏng"
+        }
+      ],
+      "type": "tabs"
+    }
+  ],
+  "gap": 12,
+  "padding": 16,
+  "type": "column"
+}

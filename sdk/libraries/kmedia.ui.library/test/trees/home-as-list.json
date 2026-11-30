@@ -1,0 +1,296 @@
+{
+  "children": [
+    {
+      "id": "lib.q",
+      "label": "Tìm sách",
+      "placeholder": "Tên sách",
+      "singleLine": true,
+      "type": "textField",
+      "value": ""
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "id": "lib.view",
+              "text": "Xem dạng lưới",
+              "type": "button",
+              "variant": "text"
+            },
+            {
+              "id": "lib.list",
+              "items": [
+                {
+                  "id": "i0",
+                  "image": "https://covers.test/1.jpg",
+                  "progress": 0.25,
+                  "subtitle": "Tác giả 1",
+                  "title": "Sách số 1"
+                },
+                {
+                  "id": "i1",
+                  "image": "https://covers.test/2.jpg",
+                  "subtitle": "Tác giả 2",
+                  "title": "Sách số 2"
+                },
+                {
+                  "id": "i2",
+                  "image": "https://covers.test/3.jpg",
+                  "subtitle": "Tác giả 3",
+                  "title": "Kiếm lai"
+                },
+                {
+                  "id": "i3",
+                  "image": "https://covers.test/4.jpg",
+                  "subtitle": "Tác giả 4",
+                  "title": "Sách số 4"
+                },
+                {
+                  "id": "i4",
+                  "image": "https://covers.test/5.jpg",
+                  "subtitle": "Tác giả 5",
+                  "title": "Sách số 5"
+                },
+                {
+                  "id": "i5",
+                  "image": "https://covers.test/6.jpg",
+                  "subtitle": "Tác giả 6",
+                  "title": "Sách số 6"
+                },
+                {
+                  "id": "i6",
+                  "image": "https://covers.test/7.jpg",
+                  "subtitle": "Tác giả 7",
+                  "title": "Sách số 7"
+                },
+                {
+                  "id": "i7",
+                  "image": "https://covers.test/8.jpg",
+                  "subtitle": "Tác giả 1",
+                  "title": "Sách số 8"
+                },
+                {
+                  "id": "i8",
+                  "image": "https://covers.test/9.jpg",
+                  "subtitle": "Tác giả 2",
+                  "title": "Sách số 9"
+                },
+                {
+                  "id": "i9",
+                  "image": "https://covers.test/10.jpg",
+                  "subtitle": "Tác giả 3",
+                  "title": "Sách số 10"
+                },
+                {
+                  "id": "i10",
+                  "image": "https://covers.test/11.jpg",
+                  "subtitle": "Tác giả 4",
+                  "title": "Sách số 11"
+                },
+                {
+                  "id": "i11",
+                  "image": "https://covers.test/12.jpg",
+                  "subtitle": "Tác giả 5",
+                  "title": "Sách số 12"
+                },
+                {
+                  "id": "i12",
+                  "image": "https://covers.test/13.jpg",
+                  "subtitle": "Tác giả 6",
+                  "title": "Sách số 13"
+                },
+                {
+                  "id": "i13",
+                  "image": "https://covers.test/14.jpg",
+                  "subtitle": "Tác giả 7",
+                  "title": "Sách số 14"
+                },
+                {
+                  "id": "i14",
+                  "image": "https://covers.test/15.jpg",
+                  "subtitle": "Tác giả 1",
+                  "title": "Sách số 15"
+                },
+                {
+                  "id": "i15",
+                  "image": "https://covers.test/16.jpg",
+                  "subtitle": "Tác giả 2",
+                  "title": "Sách số 16"
+                },
+                {
+                  "id": "i16",
+                  "image": "https://covers.test/17.jpg",
+                  "subtitle": "Tác giả 3",
+                  "title": "Sách số 17"
+                },
+                {
+                  "id": "i17",
+                  "image": "https://covers.test/18.jpg",
+                  "subtitle": "Tác giả 4",
+                  "title": "Sách số 18"
+                },
+                {
+                  "id": "i18",
+                  "image": "https://covers.test/19.jpg",
+                  "subtitle": "Tác giả 5",
+                  "title": "Sách số 19"
+                },
+                {
+                  "id": "i19",
+                  "image": "https://covers.test/20.jpg",
+                  "subtitle": "Tác giả 6",
+                  "title": "Sách số 20"
+                },
+                {
+                  "id": "i20",
+                  "image": "https://covers.test/21.jpg",
+                  "subtitle": "Tác giả 7",
+                  "title": "Sách số 21"
+                },
+                {
+                  "id": "i21",
+                  "image": "https://covers.test/22.jpg",
+                  "subtitle": "Tác giả 1",
+                  "title": "Sách số 22"
+                },
+                {
+                  "id": "i22",
+                  "image": "https://covers.test/23.jpg",
+                  "subtitle": "Tác giả 2",
+                  "title": "Sách số 23"
+                },
+                {
+                  "id": "i23",
+                  "image": "https://covers.test/24.jpg",
+                  "subtitle": "Tác giả 3",
+                  "title": "Sách số 24"
+                },
+                {
+                  "id": "i24",
+                  "image": "https://covers.test/25.jpg",
+                  "subtitle": "Tác giả 4",
+                  "title": "Sách số 25"
+                },
+                {
+                  "id": "i25",
+                  "image": "https://covers.test/26.jpg",
+                  "subtitle": "Tác giả 5",
+                  "title": "Sách số 26"
+                },
+                {
+                  "id": "i26",
+                  "image": "https://covers.test/27.jpg",
+                  "subtitle": "Tác giả 6",
+                  "title": "Sách số 27"
+                },
+                {
+                  "id": "i27",
+                  "image": "https://covers.test/28.jpg",
+                  "subtitle": "Tác giả 7",
+                  "title": "Sách số 28"
+                },
+                {
+                  "id": "i28",
+                  "image": "https://covers.test/29.jpg",
+                  "subtitle": "Tác giả 1",
+                  "title": "Sách số 29"
+                },
+                {
+                  "id": "i29",
+                  "image": "https://covers.test/30.jpg",
+                  "subtitle": "Tác giả 2",
+                  "title": "Sách số 30"
+                },
+                {
+                  "id": "i30",
+                  "image": "https://covers.test/31.jpg",
+                  "subtitle": "Tác giả 3",
+                  "title": "Sách số 31"
+                },
+                {
+                  "id": "i31",
+                  "image": "https://covers.test/32.jpg",
+                  "subtitle": "Tác giả 4",
+                  "title": "Sách số 32"
+                },
+                {
+                  "id": "i32",
+                  "image": "https://covers.test/33.jpg",
+                  "subtitle": "Tác giả 5",
+                  "title": "Sách số 33"
+                },
+                {
+                  "id": "i33",
+                  "image": "https://covers.test/34.jpg",
+                  "subtitle": "Tác giả 6",
+                  "title": "Sách số 34"
+                },
+                {
+                  "id": "i34",
+                  "image": "https://covers.test/35.jpg",
+                  "subtitle": "Tác giả 7",
+                  "title": "Sách số 35"
+                },
+                {
+                  "id": "i35",
+                  "image": "https://covers.test/36.jpg",
+                  "subtitle": "Tác giả 1",
+                  "title": "Sách số 36"
+                },
+                {
+                  "id": "i36",
+                  "image": "https://covers.test/37.jpg",
+                  "subtitle": "Tác giả 2",
+                  "title": "Sách số 37"
+                },
+                {
+                  "id": "i37",
+                  "image": "https://covers.test/38.jpg",
+                  "subtitle": "Tác giả 3",
+                  "title": "Sách số 38"
+                },
+                {
+                  "id": "i38",
+                  "image": "https://covers.test/39.jpg",
+                  "subtitle": "Tác giả 4",
+                  "title": "Sách số 39"
+                },
+                {
+                  "id": "i39",
+                  "image": "https://covers.test/40.jpg",
+                  "subtitle": "Tác giả 5",
+                  "title": "Sách số 40"
+                }
+              ],
+              "more": true,
+              "type": "list"
+            }
+          ],
+          "gap": 4,
+          "type": "column"
+        }
+      ],
+      "id": "lib.tabs",
+      "selected": "all",
+      "tabs": [
+        {
+          "id": "all",
+          "title": "Tất cả"
+        },
+        {
+          "id": "plain",
+          "title": "Không bìa"
+        },
+        {
+          "id": "broken",
+          "title": "Hỏng"
+        }
+      ],
+      "type": "tabs"
+    }
+  ],
+  "gap": 12,
+  "padding": 16,
+  "type": "column"
+}

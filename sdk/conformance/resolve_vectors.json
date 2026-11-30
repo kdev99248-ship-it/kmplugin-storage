@@ -1,0 +1,137 @@
+{
+  "spec": "spec.md §7",
+  "note": "Each vector: plugin to install, installed plugins, bundled deps/ packages, expected plan or error. Plans are sorted by id then version.",
+  "vectors": [
+    {
+      "name": "no dependencies",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension"},
+      "expect": {"ok": true, "plan": []}
+    },
+    {
+      "name": "bundled library is installed",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^1.2.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.2.0"}, {"id": "k.ui", "version": "1.4.1"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "1.4.1", "action": "install"}]}
+    },
+    {
+      "name": "installed version that fits is kept even when deps/ has a newer one",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^1.2.0"}},
+      "installed": [{"id": "k.ui", "version": "1.3.0"}],
+      "bundled": [{"id": "k.ui", "version": "1.5.0"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "1.3.0", "action": "keep"}]}
+    },
+    {
+      "name": "installed version too old is updated",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^1.3.0"}},
+      "installed": [{"id": "k.ui", "version": "1.2.0"}, {"id": "b.q", "version": "1.0.0", "kind": "library-source", "deps": {"k.ui": "^1.0.0"}}],
+      "bundled": [{"id": "k.ui", "version": "1.4.0"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "1.4.0", "action": "update"}]}
+    },
+    {
+      "name": "update that would break another plugin is a conflict",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^1.3.0"}},
+      "installed": [{"id": "k.ui", "version": "1.2.0"}, {"id": "b.q", "version": "1.0.0", "kind": "library-source", "deps": {"k.ui": "~1.2.0"}}],
+      "bundled": [{"id": "k.ui", "version": "1.4.0"}],
+      "expect": {"ok": false, "error": "conflict", "id": "k.ui"}
+    },
+    {
+      "name": "another major version installs side by side",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^2.0.0"}},
+      "installed": [{"id": "k.ui", "version": "1.5.0"}, {"id": "b.q", "version": "1.0.0", "kind": "library-source", "deps": {"k.ui": "^1.0.0"}}],
+      "bundled": [{"id": "k.ui", "version": "2.1.0"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "2.1.0", "action": "install"}]}
+    },
+    {
+      "name": "nothing anywhere is missing",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^1.0.0"}},
+      "expect": {"ok": false, "error": "missing", "id": "k.ui"}
+    },
+    {
+      "name": "only an older bundled version is a conflict",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^1.4.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.3.9"}],
+      "expect": {"ok": false, "error": "conflict", "id": "k.ui"}
+    },
+    {
+      "name": "transitive dependencies come from deps/ too",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "library-source", "deps": {"k.ui": "^1.0.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.1.0", "deps": {"k.icons": "^2.0.0"}}, {"id": "k.icons", "version": "2.3.0"}],
+      "expect": {"ok": true, "plan": [{"id": "k.icons", "version": "2.3.0", "action": "install"}, {"id": "k.ui", "version": "1.1.0", "action": "install"}]}
+    },
+    {
+      "name": "dependency cycle",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.a": "^1.0.0"}},
+      "bundled": [{"id": "k.a", "version": "1.0.0", "deps": {"k.b": "^1.0.0"}}, {"id": "k.b", "version": "1.0.0", "deps": {"k.a": "^1.0.0"}}],
+      "expect": {"ok": false, "error": "cycle", "id": "k.a"}
+    },
+    {
+      "name": "never downgrades an installed library",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "~1.2.0"}},
+      "installed": [{"id": "k.ui", "version": "1.5.0"}],
+      "bundled": [{"id": "k.ui", "version": "1.2.3"}],
+      "expect": {"ok": false, "error": "conflict", "id": "k.ui"}
+    },
+    {
+      "name": "0.x minor versions are separate slots",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "^0.2.0"}},
+      "installed": [{"id": "k.ui", "version": "0.3.1"}],
+      "bundled": [{"id": "k.ui", "version": "0.2.5"}, {"id": "k.ui", "version": "0.3.4"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "0.2.5", "action": "install"}]}
+    },
+    {
+      "name": "range across two slots is invalid",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": ">=1.0.0 <3.0.0"}},
+      "expect": {"ok": false, "error": "invalid_range", "id": ">=1.0.0 <3.0.0"}
+    },
+    {
+      "name": "comparator range inside one slot",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": ">=1.2.0 <1.5.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.4.9"}, {"id": "k.ui", "version": "1.5.0"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "1.4.9", "action": "install"}]}
+    },
+    {
+      "name": "pre-release only when named",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "1.1.0-beta.2", "k.x": "^1.0.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.1.0-beta.2"}, {"id": "k.x", "version": "1.1.0-beta.1"}],
+      "expect": {"ok": false, "error": "conflict", "id": "k.x"}
+    },
+    {
+      "name": "named pre-release installs",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "1.1.0-beta.2"}},
+      "bundled": [{"id": "k.ui", "version": "1.1.0-beta.2"}, {"id": "k.ui", "version": "1.1.0-beta.10"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "1.1.0-beta.2", "action": "install"}]}
+    },
+    {
+      "name": "updating a plugin drops its old constraints",
+      "plugin": {"id": "a.p", "version": "2.0.0", "kind": "reader-extension", "deps": {"k.ui": "^1.3.0"}},
+      "installed": [{"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"k.ui": "~1.2.0"}}, {"id": "k.ui", "version": "1.2.0"}],
+      "bundled": [{"id": "k.ui", "version": "1.3.0"}],
+      "expect": {"ok": true, "plan": [{"id": "k.ui", "version": "1.3.0", "action": "update"}]}
+    },
+    {
+      "name": "two requirements on one slot meet in the plan",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "library-source", "deps": {"k.ui": "^1.2.0", "k.form": "^1.0.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.6.0"}, {"id": "k.form", "version": "1.0.0", "deps": {"k.ui": "~1.6.0"}}],
+      "expect": {"ok": true, "plan": [{"id": "k.form", "version": "1.0.0", "action": "install"}, {"id": "k.ui", "version": "1.6.0", "action": "install"}]}
+    },
+    {
+      "name": "a later requirement the plan cannot meet",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "library-source", "deps": {"k.ui": "^1.2.0", "k.form": "^1.0.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.6.0"}, {"id": "k.form", "version": "1.0.0", "deps": {"k.ui": "~1.2.0"}}],
+      "expect": {"ok": false, "error": "conflict", "id": "k.ui"}
+    },
+    {
+      "name": "missing library comes from a repository",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "library-source", "deps": {"k.ui": "^1.0.0", "k.form": "^2.0.0"}},
+      "bundled": [{"id": "k.ui", "version": "1.1.0"}],
+      "repo": [{"id": "k.ui", "version": "1.3.0"}, {"id": "k.form", "version": "2.0.1"}, {"id": "k.form", "version": "3.0.0"}],
+      "expect": {"ok": true, "plan": [{"id": "k.form", "version": "2.0.1", "action": "install"}, {"id": "k.ui", "version": "1.3.0", "action": "install"}]}
+    },
+    {
+      "name": "dependency on a non-library",
+      "plugin": {"id": "a.p", "version": "1.0.0", "kind": "reader-extension", "deps": {"b.src": "^1.0.0"}},
+      "bundled": [{"id": "b.src", "version": "1.0.0", "kind": "content-source"}],
+      "expect": {"ok": false, "error": "invalid", "id": "b.src"}
+    }
+  ]
+}

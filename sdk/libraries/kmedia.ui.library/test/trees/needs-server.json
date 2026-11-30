@@ -1,0 +1,10 @@
+{
+  "action": {
+    "id": "open-settings",
+    "text": "Mở cài đặt"
+  },
+  "kind": "empty",
+  "text": "Mở cài đặt của plugin, nhập địa chỉ máy chủ và tài khoản.",
+  "title": "Chưa có máy chủ",
+  "type": "status"
+}

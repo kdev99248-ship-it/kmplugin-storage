@@ -1,0 +1,16 @@
+[
+  {"why": "unknown component", "node": {"type": "webview", "url": "https://example.org"}},
+  {"why": "plugins cannot set colours", "node": {"type": "text", "text": "x", "color": "#ff0000"}},
+  {"why": "button needs an id for its event", "node": {"type": "button", "text": "Tải"}},
+  {"why": "image needs url or asset, not both", "node": {"type": "image", "url": "https://a.example/x.png", "asset": "assets/x.png"}},
+  {"why": "asset outside assets/", "node": {"type": "image", "asset": "../secret.png"}},
+  {"why": "grid columns out of range", "node": {"type": "imageGrid", "id": "g", "columns": 9, "items": []}},
+  {"why": "grid item without image", "node": {"type": "imageGrid", "id": "g", "items": [{"id": "1", "title": "x"}]}},
+  {"why": "gap too large", "node": {"type": "column", "gap": 100, "children": []}},
+  {"why": "status kind unknown", "node": {"type": "status", "kind": "warning", "title": "x"}},
+  {"why": "nested invalid child", "node": {"type": "row", "children": [{"type": "text"}]}},
+  {"why": "javascript url", "node": {"type": "image", "url": "javascript:alert(1)"}}
+,
+  {"why":"image handle cannot be combined with URL","node":{"type":"image","handle":"img_0123456789abcdef0123456789abcdef","url":"https://a.example/image"}},
+  {"why":"image handle has invalid token syntax","node":{"type":"image","handle":"../../secret"}}
+]

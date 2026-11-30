@@ -1,0 +1,20 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.test.uiuser",
+  "name": "Thử khuôn màn",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Gói thử dùng kmedia.ui.library với một thư viện giả, không cần mạng.",
+  "author": {"name": "KMedia tests"},
+  "license": "MIT",
+  "main": "main.js",
+  "dependencies": {"kmedia.ui.library": "^1.0.0"},
+  "contributes": {
+    "screens": [
+      {"id": "home", "title": "Thư viện giả", "entry": true},
+      {"id": "details", "title": "Sách"},
+      {"id": "server", "title": "Chưa có máy chủ"}
+    ]
+  }
+}

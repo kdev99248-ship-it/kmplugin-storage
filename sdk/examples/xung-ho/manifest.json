@@ -1,0 +1,17 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.xungho",
+  "name": "Đổi xưng hô",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Mẫu cho móc transforms: hiện xưng hô kiểu Hán Việt (huynh, đệ, tại hạ…) thành kiểu thường (anh, em, tôi…) khi đọc sách TXT. Chỉ đổi chữ hiển thị, file sách giữ nguyên.",
+  "author": {"name": "KMedia examples"},
+  "license": "MIT",
+  "main": "main.js",
+  "languages": ["vi"],
+  "permissions": ["reader.decorate"],
+  "contributes": {
+    "transforms": [{"id": "xung-ho", "title": "Đổi xưng hô Hán Việt"}]
+  }
+}
