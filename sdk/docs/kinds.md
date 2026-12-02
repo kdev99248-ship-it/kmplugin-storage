@@ -7,7 +7,7 @@ Mỗi plugin có đúng một `kind`, và `contributes` chỉ được chứa c�
 | `screens`, `settings` | mọi loại trừ `library` | `render`, `onEvent` |
 | `librarySource` | `library-source` | `browse`, `details`, … theo `capabilities` |
 | `contentSource` | `content-source` | `popular`, `latest`, `search`, `details`, `chapters`, `chapter` |
-| `toolbarButtons`, `selectionActions`, `panels`, `highlighters`, `transforms`, `exporters`, `importers` | `reader-extension` | `onToolbar`, `onSelection`, `render`+`onEvent`, `highlight`, `transform`, `exportBook`, `importFile` |
+| `toolbarButtons`, `selectionActions`, `panels`, `highlighters`, `transforms`, `exporters`, `importers`, `translators` | `reader-extension` | `onToolbar`, `onSelection`, `render`+`onEvent`, `highlight`, `transform`, `exportBook`, `importFile`, `translate` |
 | `jobs` | mọi loại trừ `library` (cần quyền `jobs`) | `runJob(id)` |
 
 Mẫu cho từng loại: `kmplug init … --kind <loại>`.
@@ -44,6 +44,7 @@ Nguồn đơn giản không cần viết JS: dùng [`source.json`](nocode.md). N
 | `transforms` | đổi chữ khi hiện (ví dụ xưng hô), file sách giữ nguyên, ≤ 20 ms / lần gọi | `transform({id, text})` → chữ đã đổi (cùng số dòng) hoặc `[{start, end, text}]` |
 | `exporters` | mục "Xuất: …" (Markdown, Anki…) | `exportBook({id, book, highlights, bookmarks})` → `{fileName, data}` |
 | `importers` | mục "Nhập bằng …" ở nút "+" của Tủ sách | `importFile({id, handle})` |
+| `translators` | bộ dịch online cho đọc theo chương, song ngữ và Đọc to; người dùng chọn theo từng truyện | `translate({id, text, from, to})` → chữ đã dịch, **cùng số dòng**. Xem [Plugin dịch online](translators.md) |
 
 `highlighters` và `transforms` có thể khai `wasm` (một file `.wasm` trong gói): app nạp sẵn module đó ngoài ngân sách của móc, trong móc `await kmedia.wasm.load(...)` trả ngay module đã nạp. Mỗi chỗ đổi của `transforms` dài tối đa 40 ký tự; tìm kiếm, highlight, đọc to vẫn dùng chữ gốc.
 

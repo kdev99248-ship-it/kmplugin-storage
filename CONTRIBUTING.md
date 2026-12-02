@@ -1,6 +1,8 @@
 # Gửi plugin vào kho chính thức
 
-Kho nhận nguồn thư viện, mở rộng trình đọc và thư viện dùng chung. Nguồn truyện online dùng kho riêng. Xem [quy trình ký](sdk/docs/signing.md).
+Kho nhận nguồn thư viện, mở rộng trình đọc (kể cả bộ dịch online) và thư viện dùng chung. Nguồn truyện online, kể cả bản nhập từ vBook, dùng kho riêng. Xem [quy trình ký](sdk/docs/signing.md).
+
+Bộ dịch online (`contributes.translators`) chỉ được nhận khi dùng API công khai đúng điều khoản (khoá của người dùng, máy chủ người dùng tự chạy, hoặc gói miễn phí có công bố) và homepage nói rõ chữ được gửi tới đâu. Plugin gọi endpoint không chính thức thuộc kho cộng đồng. Chi tiết: [Plugin dịch online](sdk/docs/translators.md#quy-tắc-cho-kho-chính-thức).
 
 1. Thử plugin trên KMedia, kiểm tra cả cấu hình trống, lỗi mạng và quyền bị từ chối.
 2. Tăng `version`, đóng gói và ký bằng khóa tác giả; giữ nguyên khóa cho các lần cập nhật cùng `id`.

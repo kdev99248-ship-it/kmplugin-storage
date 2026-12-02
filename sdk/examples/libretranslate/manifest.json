@@ -1,0 +1,48 @@
+{
+  "format": "kmplug",
+  "apiVersion": 1,
+  "id": "io.github.example.libretranslate",
+  "name": "Dịch bằng LibreTranslate",
+  "version": "1.0.0",
+  "kind": "reader-extension",
+  "description": "Dịch truyện chữ Trung sang tiếng Việt bằng máy chủ LibreTranslate bạn tự chạy hoặc được phép dùng. Chọn ở màn Từ điển của từng truyện.",
+  "author": {
+    "name": "KMedia examples"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "languages": [
+    "vi"
+  ],
+  "permissions": [
+    "network:user-host"
+  ],
+  "contributes": {
+    "translators": [
+      {
+        "id": "libre",
+        "title": "LibreTranslate",
+        "from": ["zh"],
+        "to": ["vi"],
+        "maxChars": 2000
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "key": "server",
+          "type": "server",
+          "title": "Máy chủ LibreTranslate",
+          "description": "Địa chỉ gốc, ví dụ http://192.168.1.10:5000",
+          "placeholder": "https://translate.example.com"
+        },
+        {
+          "key": "apiKey",
+          "type": "secret",
+          "title": "API key",
+          "description": "Để trống nếu máy chủ không yêu cầu."
+        }
+      ]
+    }
+  }
+}

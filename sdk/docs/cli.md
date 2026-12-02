@@ -122,6 +122,17 @@ Thư mục kho có `repo.json` và `plugins/*.json`. Công cụ tải gói, ki�
 
 Giữ danh sách đã phát hành tại `site/index.json` trước khi dựng để phát hiện URL cũ đổi hash. Với kho chính thức này, ưu tiên [script và workflow có kiểm chữ ký độc lập](../../docs/automation.md), không tự sửa JSON đã ký.
 
+## Tương thích với SDK mới
+
+CLI 0.1.0 được dựng trước một số thay đổi của đặc tả. Với các khoá dưới đây, `check` và `pack` của bản này báo manifest sai dù app mới chấp nhận:
+
+| Khoá / quyền | Có từ | Thay thế khi chỉ có CLI 0.1.0 |
+|---|---|---|
+| `contributes.translators` ([Plugin dịch online](translators.md)) | KMedia 1.0.3 | Kiểm manifest bằng `python sdk/conformance/check.py`; chờ CLI mới để đóng gói và ký |
+| `network.http:<tên miền>` | KMedia 1.0.3 | Dùng `network:` (https). Quyền http chủ yếu do bộ nhập vBook tự thêm |
+
+Khi kho có CLI mới, bảng này sẽ được cập nhật.
+
 ## Lỗi và tính năng chưa có
 
 Khi lệnh thất bại, đọc toàn bộ stderr và kiểm `$LASTEXITCODE` ngay sau lệnh. Kiểm đường dẫn, file khóa, định dạng manifest và quyền ghi thư mục output. Nếu CLI in usage, so lệnh với cú pháp của **binary đang chạy**; `--help` bản này có thể trả mã lỗi.

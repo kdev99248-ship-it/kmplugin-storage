@@ -9,6 +9,7 @@ Plugin chỉ làm được những gì nó **xin** trong `permissions` và ngư�
 | *(không cần xin)* | `html.*`, `log.*`, `storage.*` (≤ 5 MB), `ui.*`, `plugin.*`, `crypto.*` | — |
 | `network:<tên miền>` | `http.fetch` tới tên miền đó (`*.example.com` gồm tên miền con) | "Kết nối tới example.com" |
 | `network:user-host` | `http.fetch` tới máy chủ **người dùng tự nhập** trong cài đặt (field `type: "server"`) | "Kết nối tới máy chủ bạn nhập" |
+| `network.http:<tên miền>` | Như `network:` nhưng cho cả `http` **không mã hoá**, chỉ đúng tên miền đó (không `*.`). Dành cho nguồn cũ chưa có https, chủ yếu do bộ nhập vBook thêm; KMedia 1.0.3 trở lên | "Kết nối không mã hoá (http) tới example.com", mức cảnh báo cao |
 | `web.session:<tên miền>` | Phiên WebView riêng của plugin; mọi trang/tài nguyên còn cần `network` tương ứng | "Mở phiên trình duyệt tại example.com" |
 | `files.read` | `files.pick` | "Mở file bạn chọn" |
 | `files.write` | `files.save` | "Lưu file vào chỗ bạn chọn" |
@@ -21,7 +22,7 @@ Plugin chỉ làm được những gì nó **xin** trong `permissions` và ngư�
 | `notify` | `notify.show` | "Gửi thông báo" |
 | `jobs` | `jobs.schedule` | "Tự chạy định kỳ" |
 
-Quy tắc viết tên miền: chữ thường, không giao thức, cổng hay đường dẫn; `*.` chỉ ở đầu; không có `network:*`. Chỉ `https`, trừ máy chủ người dùng nhập (cho `http`, vì máy chủ nhà hiếm có chứng chỉ).
+Quy tắc viết tên miền: chữ thường, không giao thức, cổng hay đường dẫn; `*.` chỉ ở đầu; không có `network:*`. Chỉ `https`, trừ máy chủ người dùng nhập (cho `http`, vì máy chủ nhà hiếm có chứng chỉ) và tên miền khai bằng `network.http:`.
 
 `contentSource.urlPatterns` không tự cấp quyền. Mỗi host trong mẫu phải được quyền `network:` của plugin bao phủ; mẫu `*.example.com` cần quyền wildcard phù hợp, không thể chỉ xin quyền cho một host con. Host wildcard khớp cả miền gốc và tên miền con nhiều cấp, nên cần `network:*.example.com`.
 

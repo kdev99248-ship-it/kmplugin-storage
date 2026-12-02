@@ -116,6 +116,7 @@ Plugin khai báo quyền trong `permissions`. Lúc cài, app hiện **một màn
 | *(không cần xin)* | `html.*`, `log.*`, `storage.*` (≤ 5 MB), `ui.*`, `plugin.*`, `crypto.*` | — | — | — |
 | `network:<tên miền>` | `http.fetch` tới tên miền đó và tên miền con nếu viết `*.example.com` | `INTERNET` | trung bình | "Kết nối tới example.com" |
 | `network:user-host` | `http.fetch` tới máy chủ người dùng tự nhập trong cài đặt plugin (field `type: "server"`) | `INTERNET` | trung bình | "Kết nối tới máy chủ bạn nhập" |
+| `network.http:<tên miền>` | Như `network:` nhưng cho cả `http` không mã hóa, **chỉ đúng tên miền đó** (không `*.`). Dùng cho nguồn cũ không có https, ví dụ extension vBook nhập vào | `INTERNET` | cao | "Kết nối không mã hóa (http) tới example.com" |
 | `web.session:<tên miền>` | Phiên WebView riêng của plugin tại tên miền đó; mỗi trang/tài nguyên còn cần quyền `network` tương ứng | `INTERNET` | cao | "Mở phiên trình duyệt tại example.com" |
 | `files.read` | `files.pick` (bộ chọn file của hệ thống) | — (SAF) | thấp | "Mở file bạn chọn" |
 | `files.write` | `files.save` (bộ chọn nơi lưu của hệ thống) | — (SAF) | thấp | "Lưu file vào chỗ bạn chọn" |
@@ -130,7 +131,7 @@ Plugin khai báo quyền trong `permissions`. Lúc cài, app hiện **một màn
 | `ui.web` | *dành cho sau, v1 từ chối* | — | — | — |
 
 Ghi chú:
-- Tên miền trong `network:` viết thường, không có giao thức, cổng hay đường dẫn; `*.` chỉ ở đầu. Không cho `network:*`. Chuyển hướng HTTP sang tên miền không khai báo bị chặn. Chỉ `https`, trừ máy chủ người dùng nhập (được `http`, vì máy chủ nhà thường không có chứng chỉ).
+- Tên miền trong `network:` viết thường, không có giao thức, cổng hay đường dẫn; `*.` chỉ ở đầu. Không cho `network:*`. Chuyển hướng HTTP sang tên miền không khai báo bị chặn. Chỉ `https`, trừ máy chủ người dùng nhập (được `http`, vì máy chủ nhà thường không có chứng chỉ) và tên miền khai báo bằng `network.http:` (màn cài báo mức cao).
 - Thư viện chạy **với quyền của plugin đang dùng nó**; nó không có quyền riêng.
 - Plugin không thêm được quyền Android. Quyền Android nằm sẵn trong app (danh sách cho phép của app); API mới cần bản app mới.
 
@@ -177,6 +178,7 @@ Plugin ném lỗi khác ra khỏi hàm export thì app hiện lỗi chung cho ng
 | `secrets` | `get(key)`, `set(key, value)`: chuỗi bí mật (mật khẩu, token) lưu mã hoá bằng Android Keystore; không đi theo bản sao lưu |
 | `log` | `debug/info/warn/error(...)`; xem được ở trang plugin khi bật chế độ nhà phát triển |
 | `crypto` | `sha256(bytes\|string)`, `hmacSha256(key, data)`, `randomBytes(n)`, `md5(...)` (cho máy chủ cũ); `aesCbcDecrypt(key, data, iv?)` → `Uint8Array` (AES-CBC không padding, khóa 16/24/32 byte, IV 16 byte mặc định toàn 0, dữ liệu gồm các khối 16 byte, tối đa 64 KiB; dùng cho metadata, không chép cả sách qua JS) |
+| `text` | `decode(bytes, label = "utf-8")` → chuỗi: giải mã GBK, GB18030, Big5, Shift_JIS, EUC-KR, windows-1258… (nhãn WHATWG) ngay trong engine, không cần quyền, BOM thắng nhãn, nhãn lạ ném `RangeError` |
 | `plugin` | `info()` → `{id, version, apiVersion, appVersion}`; `settings()` → giá trị form cài đặt (mục 6.5); `openScreen(id, params)` |
 | `ui` | Tạo nút giao diện (mục 8); `toast(text)`; `confirm(title, text)` → `boolean` |
 | `files` | `pick({mimeTypes, multiple})` → tay cầm `{handle, name, size, mimeType}` (`multiple`: danh sách, ≤ 50); `read(handle, {as: "text"\|"bytes"})` (UTF-8, bỏ BOM; ≤ 20 MB); `save({name, mimeType, data})` → tay cầm (≤ 20 MB); `release(handle)` (không cần quyền). `pick` / `save` chỉ gọi được từ màn của plugin, **ngay sau khi người dùng bấm** (trong `onEvent` của nút, tab, mục danh sách, công tắc, phím Xong; gõ chữ hay kéo thanh trượt không tính), **mỗi lần bấm một bộ chọn**; không thì `invalid`, không có màn nào của plugin đang mở thì `unavailable`, người dùng đóng bộ chọn thì `cancelled`. Tay cầm sống lâu dài (cất vào `storage`, đọc lại cả trong `runJob`) tới khi plugin `release`, người dùng thu hồi ở trang plugin, hoặc gỡ plugin; tay cầm lạ hoặc của plugin khác → `permission_denied`; file đã bị xoá → `unavailable` |
@@ -212,6 +214,19 @@ quyền `web.session:<miền>` và `network:<miền>` (hoặc máy chủ đã c�
 tải. Cookie dùng chung với HTTP của chính plugin, đồng bộ khi mở/chạy JS/đóng;
 xoá dữ liệu hoặc gỡ plugin cũng xoá cookie profile. Mọi tải qua HTTP host, chịu
 cùng hạn mức và kiểm chuyển hướng. Phiên chỉ hỗ trợ GET; POST dùng `http.fetch`.
+
+**Người dùng tự xác minh (`show`, TV.1):** `session.show({message?, doneUrl?, timeout?})`
+đưa trang của phiên lên màn hình để **người dùng tự** giải captcha / bước "kiểm tra
+trình duyệt"; app không tự vượt. Xong khi người dùng bấm "Xong" hoặc URL khớp glob
+`doneUrl`, trả `{url}`; người dùng đóng → `cancelled`; hết `timeout` (10.000–600.000 ms,
+mặc định 5 phút) → `timeout`; app không ở trên màn hình → `unavailable`. Trong lúc
+hiện, trang tải như trình duyệt thường (POST, khung con, DOM storage) để captcha chạy
+được, nhưng điều hướng cấp trên vẫn chỉ trong miền được phép; plugin không gọi được
+thao tác nào khác trên phiên (`quota`) cho tới khi xong. Xong thì trở lại chế độ cách
+ly và cookie trang đặt được nhập vào HTTP của plugin (chỉ miền được phép). Thời gian
+người dùng làm không tính vào thời gian của lần gọi (như `ui.confirm`), không gọi
+được đồng bộ qua `kmedia.sync`. Cookie như `cf_clearance` thường gắn với User-Agent:
+plugin nên dùng cùng User-Agent cho `http.fetch` và phiên.
 Chặn file/content URL, worker, frame, socket và cửa sổ phụ. Chưa có màn captcha
 cho người dùng tự giải (TV.1).
 
@@ -233,8 +248,16 @@ Việc dùng data URI trong `chapter.images` thuộc tích hợp TV.3, chưa có
 Thư viện chính thức `kmedia.compat.vbook` chuyển các API trên sang tên/hợp đồng
 vBook; xem [README](libraries/kmedia.compat.vbook/README.md) và
 [`types/kmedia.compat.vbook.d.ts`](types/kmedia.compat.vbook.d.ts).
-Các API gọi host phải `await`; `Response.success/error` trả chuỗi JSON theo vBook.
-Nhập ZIP và chuyển các điểm mở rộng nguồn nội dung là TV.8.
+Bản 2.0 chạy script vBook **đồng bộ** như Rhino, qua `kmedia.sync` (dưới);
+importer TV.8 sinh plugin `content-source` gọi `createVbook` của thư viện.
+
+**`kmedia.sync`** (cho lớp tương thích): `sync.fetch(url, request)`,
+`sync.storage.get/set/remove/keys`, `sync.web.open/loadHtml` (phiên có các hàm
+như `web`), `sync.image.info/composeDataUri`, `sync.sleep(ms)`, `sync.call(method, args)`.
+Chặn luồng của plugin tới khi app trả lời (tối đa thời gian của lần gọi, ≤ 120 s
+mỗi yêu cầu); thời gian chờ không tính CPU. Chỉ `http.fetch`, `storage.*`,
+`web.*`, `crypto.*`, `secrets.get`, `plugin.settings`, `sleep`; cùng quyền như
+bản async. Plugin thường nên dùng API async.
 
 ### 5.5b Âm thanh: `media` và `reader.speak`
 
@@ -334,6 +357,7 @@ Mỗi danh sách là `{url, list, fields}`: `list` là selector của từng m�
 | `transforms` | `[{id, title, wasm?}]` | `transform({id, text})` → `text` hoặc `[{start, end, text}]` | Biến đổi chữ khi hiển thị (không sửa file), ví dụ đổi xưng hô; độ dài có thể khác, app tự ánh xạ vị trí; ngân sách 20 ms / lần gọi; cần `reader.decorate` |
 | `exporters` | `[{id, title, mimeType}]` | `exportBook({id, book})` → `{fileName, data}` | Mục trong "Xuất…"; app gọi `files.save` thay plugin |
 | `importers` | `[{id, title, mimeTypes}]` | `importFile({id, handle})` → `{fileName, text}` hoặc `{fileName, bytes, format}` | Mục "Nhập bằng …" khi thêm sách |
+| `translators` (≤ 4) | `[{id, title, from?, to?, maxChars?}]` | `translate({id, text, from, to})` → chuỗi, cùng số dòng | Dịch online trong "Từ điển" của truyện |
 
 `style` của highlight: `{"color": "yellow"|"green"|"blue"|"pink"|"purple", "underline"?: true}`. Plugin không đặt mã màu tuỳ ý (để luôn đọc được trên cả năm màu nền).
 
@@ -343,6 +367,7 @@ Người dùng bật / tắt từng `highlighter` và `transform` trong "Chữ &
 - **`highlighters`** (sách TXT và EPUB): app gọi `highlight({id, text})` với chữ của trang đang hiện (EPUB: các đoạn của trang, mỗi đoạn một dòng, như `reader.text`) mỗi khi trang đổi (chờ 150 ms sau lần lật cuối), tối đa 4 ms CPU mỗi lần; mốc ngoài chữ, quá 500 mốc, hay trả không phải mảng đều là lỗi. Mốc vẽ như highlight (màu theo chủ đề trang, không lưu); `style.underline` vẽ thành gạch dưới chữ thay cho nền. Mốc có `note` có thêm một chấm nhỏ cuối chữ, chạm vào thì hiện ghi chú; mốc không có `note` không nhận chạm (chạm vẫn lật trang / mở menu như thường). Quá ngân sách / lỗi **3 lần trong 1 phút** thì móc đó tự tắt, hiện lý do ở "Móc của plugin" và người dùng bật lại ở đó.
 - **`exporters`** (mọi định dạng): mục "Xuất: …" ở menu "Thêm" của thanh dưới. App gọi `exportBook({id, book, highlights, bookmarks})`: `highlights` là `[{text, color, note?, chapter?, locator, createdAt}]` và `bookmarks` là `[{chapter?, locator, createdAt}]` của sách đang mở (plugin không cần quyền đọc sách), trả `{fileName, data}` (`data` là chuỗi UTF-8 hoặc `Uint8Array`, ≤ 20 MB); rồi **app** mở bộ chọn nơi lưu của hệ thống với `mimeType` đã khai.
 - **`importers`** (không cần sách đang mở): mục "Nhập bằng …" ở nút "+" của Tủ sách. Người dùng chọn file (theo `mimeTypes`), plugin nhận **tay cầm** của file đó trong `importFile({id, handle})` (đọc bằng `files.read`, cần quyền này; tay cầm bị thu hồi ngay khi xong), trả `{fileName, text}` (thành TXT) hoặc `{fileName, bytes, format: "txt" | "epub" | "cbz"}`; sách vào Tủ sách như `library.add` (≤ 1 GB), phần mở rộng tên file theo `format`.
+- **`translators`** (dịch online): một lựa chọn trong "Cách dịch chương" ở màn Từ điển của từng truyện, bên cạnh VietPhrase trên máy. Chọn nó luôn hiện hộp báo chữ của chương sẽ được gửi tới các tên miền trong `network:` của plugin; chỉ truyện đó dùng plugin, hồ sơ "chung" không bao giờ dịch online. App gọi `translate({id, text, from: "zh", to: "vi"})` với các đoạn nối bằng `\n`, mỗi lần tối đa `maxChars` ký tự (100–20000, mặc định 3000; đoạn dài hơn được cắt ở cuối câu); trả chuỗi (hoặc mảng chuỗi, nối bằng `\n`) **cùng số dòng**, khác số dòng thì app gửi lại từng đoạn một. Dùng cho đọc theo chương, song ngữ và Đọc to (một lần gọi cho mỗi lô câu); bản dịch chương lưu trên máy theo plugin + phiên bản + chữ gốc. Tra từ khi chạm và bản dịch trong trang chỉ dùng VietPhrase. Không có ngân sách CPU riêng (chạy như `callExport`); lỗi hiện dưới chương kèm nút "Dịch lại".
 - **`transforms`** (sách TXT và EPUB, chế độ đọc): trước khi dàn trang một đoạn sách (TXT: một chunk, khoảng 16 KB, vài trang; EPUB: các đoạn của một chương, mỗi lần gọi khoảng 16 KB), app gọi `transform({id, text})` với các đoạn văn của nó nối bằng `\n`, tối đa **20 ms CPU** mỗi lần gọi. Plugin trả về:
   - **chuỗi** đã đổi, **cùng số dòng** (khác số dòng là lỗi): app so với chữ gốc từng dòng, nới mỗi chỗ khác ra cho trọn từ ("huynh" → "anh" là cả từ, không phải "huy" → "a"), rồi vẽ chữ mới đè lên chữ cũ; hoặc
   - **mảng** `[{start, end, text}]` với offset (UTF-16) trong `text` đã nhận: mỗi mục nằm trong một dòng, không chồng lên nhau, `text` không có xuống dòng; sai là lỗi.

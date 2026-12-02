@@ -4,6 +4,9 @@
   "manifests": [
     {"name": "base example", "patch": {}, "valid": true},
     {"name": "x- keys are the author's notes", "patch": {"x-notes": "private"}, "valid": true},
+    {"name": "online translator", "patch": {"contributes": {"translators": [{"id": "web", "title": "Dịch web", "from": ["zh", "zh-CN"], "to": ["vi"], "maxChars": 4000}]}}, "valid": true},
+    {"name": "translator call too large", "patch": {"contributes": {"translators": [{"id": "web", "title": "Dịch web", "maxChars": 50000}]}}, "valid": false},
+    {"name": "translator language is not a code", "patch": {"contributes": {"translators": [{"id": "web", "title": "Dịch web", "to": ["Tiếng Việt"]}]}}, "valid": false},
     {"name": "library with permissions", "patch": {"kind": "library", "exports": {".": "main.js"}, "permissions": ["notify"], "contributes": null}, "valid": false},
     {"name": "library without exports", "patch": {"kind": "library", "contributes": null, "permissions": null}, "valid": false},
     {"name": "library with exports", "patch": {"kind": "library", "exports": {".": "main.js"}, "contributes": null, "permissions": null}, "valid": true},

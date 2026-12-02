@@ -3,11 +3,16 @@
   "apiVersion": 1,
   "id": "kmedia.compat.vbook",
   "name": "Tương thích vBook",
-  "version": "1.0.0",
+  "version": "2.2.0",
   "kind": "library",
-  "description": "Lớp tương thích API vBook trên API plugin có quyền của KMedia.",
-  "author": {"name": "KMedia"},
+  "description": "Chạy extension vBook đã nhập: API đồng bộ của vBook (fetch, Http, Html, Engine.newBrowser, Graphics, localStorage…) trên API có quyền của KMedia.",
+  "author": {
+    "name": "KMedia"
+  },
   "license": "MIT",
   "main": "main.js",
-  "exports": {".": "main.js"}
+  "exports": {
+    ".": "main.js",
+    "./crypto": "crypto-js.js"
+  }
 }

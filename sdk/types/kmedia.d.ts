@@ -121,6 +121,8 @@ declare module "kmedia" {
       html(): Promise<string>;
       waitUrl(pattern: string, options?: WaitOptions): Promise<string>;
       waitElement(selector: string, options?: WaitOptions): Promise<boolean>;
+      /** TV.1: the user finishes the page themself (captcha); rejects with `cancelled` / `timeout` / `unavailable`. */
+      show(options?: { message?: string; doneUrl?: string; timeout?: number }): Promise<{ url: string }>;
       block(patterns: string[]): Promise<void>;
       urls(): Promise<string[]>;
       setUserAgent(userAgent: string): Promise<void>;
@@ -131,6 +133,44 @@ declare module "kmedia" {
     /** One isolated session per plugin; GET transport, lifetime <= 120 seconds. */
     function open(url: string, options?: WaitOptions): Promise<Session>;
     function loadHtml(html: string, options: WaitOptions & { baseUrl: string }): Promise<Session>;
+  }
+
+  /**
+   * Blocking twins of a few host calls, for compatibility layers whose foreign
+   * API is synchronous (kmedia.compat.vbook). The plugin's thread waits for the
+   * app; waiting does not use CPU budget. Same permissions as the async calls.
+   */
+  export namespace sync {
+    function call<T = unknown>(method: string, args?: object): T;
+    function sleep(ms: number): void;
+    function fetch(url: string, request?: object): { status: number; url: string; headers: Record<string, string>; body: unknown };
+    namespace storage {
+      function get<T extends Json = Json>(key: string): T | null;
+      function set(key: string, value: Json): void;
+      function remove(key: string): void;
+      function keys(): string[];
+    }
+    interface Session {
+      eval<T extends Json = Json>(script: string): T;
+      html(): string;
+      waitUrl(pattern: string, options?: web.WaitOptions): string;
+      waitElement(selector: string, options?: web.WaitOptions): boolean;
+      block(patterns: string[]): void;
+      urls(): string[];
+      setUserAgent(userAgent: string): void;
+      setCookie(url: string, cookie: string): void;
+      cookies(url: string): string;
+      close(): void;
+    }
+    namespace web {
+      function open(url: string, options?: { timeout?: number }): Session;
+      function loadHtml(html: string, options: { timeout?: number; baseUrl: string }): Session;
+    }
+    namespace image {
+      function info(src: string): { width: number; height: number };
+      /** JPEG data URI of the parts drawn on a width × height canvas. */
+      function composeDataUri(options: { width: number; height: number; parts: object[] }): string;
+    }
   }
 
   // ---------- storage, secrets, log, crypto, plugin (no permission) ----------
@@ -154,6 +194,12 @@ declare module "kmedia" {
     function info(...args: unknown[]): void;
     function warn(...args: unknown[]): void;
     function error(...args: unknown[]): void;
+  }
+
+  /** Text in other encodings, decoded in the engine; no permission. */
+  export namespace text {
+    /** WHATWG label (`gbk`, `gb18030`, `big5`, `shift_jis`, `euc-kr`, `windows-1258`…); a BOM wins; unknown label throws RangeError. */
+    function decode(bytes: Uint8Array | ArrayBuffer, label?: string): string;
   }
 
   export namespace crypto {
@@ -427,4 +473,12 @@ declare namespace KMediaPlugin {
     | Promise<string | { start: number; end: number; text: string }[]>;
   type exportBook = (args: { id: string; book: BookRef }) => Promise<{ fileName: string; data: string | Uint8Array }>;
   type importFile = (args: { id: string; handle: import("kmedia").FileHandle }) => Promise<{ fileName: string; text: string } | { fileName: string; bytes: Uint8Array; format: "txt" | "epub" }>;
+  /**
+   * `contributes.translators`: `text` is paragraphs joined by "\n" (at most `maxChars`); return the translation
+   * with the same number of lines (a string, or one string per line).
+   */
+  type translate = (args: { id: string; text: string; from: string; to: string }) =>
+    | string
+    | string[]
+    | Promise<string | string[]>;
 }

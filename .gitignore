@@ -1,2 +1,4 @@
 site/
 *.key
+__pycache__/
+*.pyc

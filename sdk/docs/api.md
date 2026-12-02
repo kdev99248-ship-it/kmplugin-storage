@@ -80,8 +80,9 @@ giới hạn cạnh 8.192 pixel, canvas + nguồn đang giải mã 16 triệu pi
 
 Khi chuyển script vBook, dùng thư viện
 [`kmedia.compat.vbook`](../libraries/kmedia.compat.vbook/README.md) và
-[khai báo kiểu](../types/kmedia.compat.vbook.d.ts): HTTP/storage/Browser/capture
-cần `await`; HTML/CSS/XPath đồng bộ; `Response` trả chuỗi JSON.
+[khai báo kiểu](../types/kmedia.compat.vbook.d.ts). Từ 2.0 thư viện chạy
+script vBook nguyên trạng, đồng bộ (`kmedia.sync`); thường chỉ cần nhập
+`plugin.zip` qua "Cài từ file/link", xem [Nhập extension vBook](vbook.md).
 
 ## storage, secrets
 

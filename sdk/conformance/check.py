@@ -87,6 +87,7 @@ def required_exports(m: dict) -> set[str]:
         "transforms": "transform",
         "exporters": "exportBook",
         "importers": "importFile",
+        "translators": "translate",
         "jobs": "runJob",
     }
     need |= {fn for key, fn in simple.items() if key in c}

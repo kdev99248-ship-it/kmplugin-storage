@@ -1,137 +1,51 @@
-/** Async compatibility surface for porting vBook source scripts to KMedia. */
+// kmedia.compat.vbook 2.0: runs imported vBook extensions (see the library README).
+// Generated plugins call createVbook; the vBook globals below are what a
+// vBook script sees inside its own function scope (synchronous, like Rhino).
 declare module "kmedia.compat.vbook" {
-  import type { Json, web, image } from "kmedia";
+  export const VERSION: string;
 
-  export interface Result<T = unknown> { code: 0 | 1; data: T; data2?: unknown }
-  export const Response: Readonly<{
-    /** vBook's JSON envelope, serialized as a string. */
-    success<T>(data: T, data2?: unknown): string;
-    error(message: unknown): string;
-  }>;
+  export interface StoryItem { id: string; title: string; cover?: string; author?: string; description?: string }
+  export interface StoryPage { items: StoryItem[]; hasMore: boolean }
 
-  export interface Element {
-    text(): string;
-    html(): string;
-    outerHtml(): string;
-    tagName(): string;
-    /** Missing attributes return ""; abs:href resolves against the document URL. */
-    attr(name: string): string;
-    select(css: string): Elements;
-    /** XPath 1.0 element node-sets only. */
-    selectXpath(expression: string): Elements;
-    remove(): this;
+  export interface Vbook {
+    /** Runs a script by plugin.json function name or file name; returns the success envelope or throws. */
+    run(script: string, ...input: unknown[]): { code: 0; data: unknown; data2?: unknown };
+    tabs(): { title: string; input: string; script: string }[];
+    popular(args?: { page?: number }): StoryPage;
+    latest(args?: { page?: number }): StoryPage;
+    search(args?: { query?: string; page?: number }): StoryPage;
+    details(args: { id: string }): StoryItem & { status: "ongoing" | "completed" | "unknown"; genres?: string[] };
+    chapters(args: { id: string }): { id: string; title: string; number: number }[];
+    chapter(args: { id?: string; chapterId?: string }):
+      | { title: string; paragraphs: string[] }
+      | { title: string; images: { url: string; headers?: Record<string, string> }[] };
   }
-  export interface Elements extends Array<Element> {
-    get(index: number): Element | null;
-    size(): number;
-    first(): Element | null;
-    last(): Element | null;
-    text(): string;
-    html(): string;
-    attr(name: string): string;
-    select(css: string): Elements;
-    selectXpath(expression: string): Elements;
-    remove(): this;
-  }
-  export const Html: Readonly<{
-    parse(source: string, baseUrl?: string): Element;
-    select(root: Element | Elements, selector: string): Elements;
-    selectXpath(root: Element | Elements, expression: string): Elements;
-  }>;
 
-  export type QueryValue = string | number | boolean | null | undefined;
-  export interface FetchOptions {
-    method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD";
-    headers?: Record<string, string>;
-    queries?: Record<string, QueryValue | QueryValue[]>;
-    /** Objects become form data unless Content-Type is application/json. */
-    body?: string | Uint8Array | Record<string, Json>;
-    timeout?: number;
-    timeoutMs?: number;
-    responseType?: "text" | "bytes";
-    throwOnError?: boolean;
-    cache?: "default" | "no-store";
-  }
-  export interface FetchResponse {
-    readonly status: number;
-    readonly ok: boolean;
-    readonly url: string;
-    readonly headers: Record<string, string>;
-    readonly body: string | Uint8Array;
-    text(): string;
-    json<T = unknown>(): T;
-    html(): Element;
-    /** vBook blob is a base64 string, not a browser Blob object. */
-    blob(): string;
-    base64(): string;
-    bytes(): Uint8Array;
-  }
-  export function fetch(url: string, options?: FetchOptions): Promise<FetchResponse>;
-  export interface HttpBuilder {
-    headers(headers: Record<string, string>): this;
-    queries(query: NonNullable<FetchOptions["queries"]>): this;
-    body(body: NonNullable<FetchOptions["body"]>): this;
-    timeout(milliseconds: number): this;
-    response(): Promise<FetchResponse>;
-    string(): Promise<string>;
-    html(): Promise<Element>;
-    json<T = unknown>(): Promise<T>;
-  }
-  export const Http: Readonly<{ get(url: string): HttpBuilder; post(url: string): HttpBuilder }>;
+  export function createVbook(options: {
+    /** File name (as in plugin.json, e.g. "home.js") → source, with load() already substituted. */
+    scripts: Record<string, string>;
+    /** vBook function (home, genre, search, detail, page, toc, chap) → file name. */
+    mapping: Record<string, string>;
+    source?: string;
+    type?: "novel" | "comic";
+    config?: Record<string, unknown>;
+    name?: string;
+    /** crypto-js, from `import CryptoJS from "kmedia.compat.vbook/crypto"`, when a script loads crypto.js. */
+    crypto?: unknown;
+  }): Vbook;
 
-  export const localStorage: Readonly<{
-    getItem(key: string): Promise<string | null>;
-    setItem(key: string, value: unknown): Promise<void>;
-    removeItem(key: string): Promise<void>;
-    clear(): Promise<void>;
-  }>;
-  export const console: Readonly<{
-    log(...args: unknown[]): void;
-    info(...args: unknown[]): void;
-    debug(...args: unknown[]): void;
-    warn(...args: unknown[]): void;
-    error(...args: unknown[]): void;
-  }>;
-  export function sleep(milliseconds: number): Promise<void>;
+  /** Names passed to every script function, in order. */
+  export const GLOBAL_NAMES: readonly string[];
+  export function createGlobals(options?: { config?: Record<string, unknown>; name?: string; crypto?: unknown }): {
+    globals: Record<string, unknown>;
+    cleanup(): void;
+  };
+  export function compile(source: string, file: string): (...globals: unknown[]) => ((...args: string[]) => unknown) | undefined;
+  export const Html: { parse(source: string, baseUrl?: string): unknown };
+}
 
-  export interface BrowserApi {
-    launch(url: string, milliseconds?: number): Promise<BrowserApi>;
-    launchAsync(url: string, milliseconds?: number): Promise<BrowserApi>;
-    loadHtml(html: string, baseUrl: string, milliseconds?: number): Promise<BrowserApi>;
-    waitUrl(pattern: string, milliseconds?: number): Promise<string>;
-    waitElement(selector: string, milliseconds?: number): Promise<boolean>;
-    callJs<T extends Json = Json>(source: string): Promise<T>;
-    getVariable<T extends Json = Json>(name: string): Promise<T>;
-    click(selector: string): Promise<boolean>;
-    block(patterns: string | string[]): Promise<void>;
-    urls(): Promise<string[]>;
-    setUserAgent(value: string): Promise<void>;
-    overrideCookie(url: string, value: string): Promise<void>;
-    cookies(url: string): Promise<string>;
-    html(): Promise<string>;
-    document(baseUrl?: string): Promise<Element>;
-    close(): Promise<void>;
-    withSession<T>(url: string, callback: (browser: BrowserApi) => Promise<T>, milliseconds?: number): Promise<T>;
-    sleep(milliseconds: number): Promise<void>;
-  }
-  export const Browser: Readonly<BrowserApi>;
-  export function createBrowser(host: typeof web): Readonly<BrowserApi>;
-
-  export interface Image { readonly width: number; readonly height: number }
-  export interface Canvas {
-    readonly width: number;
-    readonly height: number;
-    drawImage(image: Image, dx: number, dy: number): this;
-    drawImage(image: Image, dx: number, dy: number, dw: number, dh: number): this;
-    drawImage(image: Image, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number): this;
-    /** JPEG base64, without a data: prefix. */
-    capture(): Promise<string>;
-    clear(): this;
-  }
-  export interface GraphicsApi {
-    createImage(base64OrDataUri: string): Promise<Image>;
-    createCanvas(width: number, height: number): Canvas;
-  }
-  export const Graphics: Readonly<GraphicsApi>;
-  export function createGraphics(host: typeof image): Readonly<GraphicsApi>;
+/** crypto-js 4.2.0 as an ES module (vBook's built-in `load('crypto.js')`). */
+declare module "kmedia.compat.vbook/crypto" {
+  const CryptoJS: any;
+  export default CryptoJS;
 }
